@@ -3,30 +3,30 @@
 import { useState } from "react";
 
 export default function StoryForm() {
-  const [genre, setGenre] = useState("Adventure");
-  const [numCharacters, setNumCharacters] = useState(2);
-  const [age, setAge] = useState(7);
-  const [mainCharacterName, setMainCharacterName] = useState("");
-  const [pageNumber, setPageNumber] = useState(1);
+//   const [genre, setGenre] = useState("Adventure");
+//   const [numCharacters, setNumCharacters] = useState(2);
+//   const [age, setAge] = useState(7);
+//   const [mainCharacterName, setMainCharacterName] = useState("");
+//   const [pageNumber, setPageNumber] = useState(1);
 
   async function generateStory() {
-    try {
-      const res = await fetch("/api/create-story", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          genre,
-          age,
-          numCharacters,
-          mainCharacterName,
-        }),
-      });
+    // try {
+    //   const res = await fetch("/api/create-story", {
+    //     method: "POST",
+    //     headers: { "Content-Type": "application/json" },
+    //     body: JSON.stringify({
+    //       genre,
+    //       age,
+    //       numCharacters,
+    //       mainCharacterName,
+    //     }),
+    //   });
 
-      if (!res.ok) throw new Error("Failed to generate story");
+    //   if (!res.ok) throw new Error("Failed to generate story");
 
-      const story = await res.json();
-      console.log(story);
-    } catch (err) {}
+    //   const story = await res.json();
+    //   console.log(story);
+    // } catch (err) {}
   }
 
   return (
@@ -54,11 +54,13 @@ export default function StoryForm() {
           {/* Form */}
           <form
             className="space-y-4 sm:space-y-5"
-            onSubmit={(e) => {
-              e.preventDefault();
-              // You’ll call your /api/generate-story here later
-              generateStory();
-            }}
+            // onSubmit={(e) => {
+            //   e.preventDefault();
+            //   // You’ll call your /api/generate-story here later
+            //   generateStory();
+            // }}
+            method="GET"
+            action={'/story'}
           >
             {/* Age */}
             <div>
@@ -70,8 +72,8 @@ export default function StoryForm() {
                   type="number"
                   min={3}
                   max={12}
-                  value={age}
-                  onChange={(e) => setAge(Number(e.target.value))}
+                  defaultValue={3}
+                 
                   className="w-24 rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-400 bg-white"
                 />
                 <span className="text-xs text-slate-500">
@@ -89,8 +91,9 @@ export default function StoryForm() {
                   type="number"
                   min={1}
                   max={10}
-                  value={pageNumber}
-                  onChange={(e) => setPageNumber(Number(e.target.value))}
+                  defaultValue={1}
+                  name="numPages"
+                  
                   className="w-24 rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-400 bg-white"
                 />
                 <span className="text-xs text-slate-500">
@@ -109,12 +112,12 @@ export default function StoryForm() {
                   type="range"
                   min={1}
                   max={5}
-                  value={numCharacters}
-                  onChange={(e) => setNumCharacters(Number(e.target.value))}
+                  name="numCharacters"
+                  defaultValue={1}
                   className="flex-1 accent-purple-500"
                 />
                 <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-purple-100 text-purple-700 font-bold text-sm">
-                  {numCharacters}
+           
                 </span>
               </div>
               <p className="mt-1 text-xs text-slate-500">
@@ -129,8 +132,8 @@ export default function StoryForm() {
               </label>
               <div className="relative">
                 <select
-                  value={genre}
-                  onChange={(e) => setGenre(e.target.value)}
+                  defaultValue={'Animals'}
+                  name="genre"
                   className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm pr-8 focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-400"
                 >
                   <option>Adventure</option>
@@ -157,8 +160,8 @@ export default function StoryForm() {
               </label>
               <input
                 type="text"
-                value={mainCharacterName}
-                onChange={(e) => setMainCharacterName(e.target.value)}
+                defaultValue={'Maya'}
+                name="mainCharacterName"
                 placeholder="e.g. Maya, Leo, Princess Zara…"
                 className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-400 placeholder:text-slate-300"
               />
