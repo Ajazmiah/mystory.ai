@@ -7,21 +7,26 @@ export default function StoryForm() {
   const [numCharacters, setNumCharacters] = useState(2);
   const [age, setAge] = useState(7);
   const [mainCharacterName, setMainCharacterName] = useState("");
+  const [pageNumber, setPageNumber] = useState(1);
 
   async function generateStory() {
-    const res = await fetch("/api/create-story", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        genre,
-        age,
-        numCharacters,
-        mainCharacterName,
-      }),
-    });
+    try {
+      const res = await fetch("/api/create-story", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          genre,
+          age,
+          numCharacters,
+          mainCharacterName,
+        }),
+      });
 
-    const story = await res.json();
-    console.log(story);
+      if (!res.ok) throw new Error("Failed to generate story");
+
+      const story = await res.json();
+      console.log(story);
+    } catch (err) {}
   }
 
   return (
@@ -67,6 +72,25 @@ export default function StoryForm() {
                   max={12}
                   value={age}
                   onChange={(e) => setAge(Number(e.target.value))}
+                  className="w-24 rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-400 bg-white"
+                />
+                <span className="text-xs text-slate-500">
+                  We&apos;ll keep the story easy and fun to read 💫
+                </span>
+              </div>
+            </div>
+            {/* Number of Page */}
+            <div>
+              <label className="block text-sm font-semibold text-slate-800 mb-1">
+                Number of Pages
+              </label>
+              <div className="flex items-center gap-3">
+                <input
+                  type="number"
+                  min={1}
+                  max={10}
+                  value={pageNumber}
+                  onChange={(e) => setPageNumber(Number(e.target.value))}
                   className="w-24 rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-400 bg-white"
                 />
                 <span className="text-xs text-slate-500">
