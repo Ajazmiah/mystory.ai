@@ -8,6 +8,22 @@ export default function StoryForm() {
   const [age, setAge] = useState(7);
   const [mainCharacterName, setMainCharacterName] = useState("");
 
+  async function generateStory() {
+    const res = await fetch("/api/create-story", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        genre,
+        age,
+        numCharacters,
+        mainCharacterName,
+      }),
+    });
+
+    const story = await res.json();
+    console.log(story);
+  }
+
   return (
     <main className="min-h-screen bg-gradient-to-br from-sky-100 via-purple-100 to-pink-100 flex items-center justify-center px-4">
       <div className="w-full max-w-xl">
@@ -36,7 +52,7 @@ export default function StoryForm() {
             onSubmit={(e) => {
               e.preventDefault();
               // You’ll call your /api/generate-story here later
-              console.log({ genre, numCharacters, age, mainCharacterName });
+              generateStory();
             }}
           >
             {/* Age */}
@@ -112,7 +128,8 @@ export default function StoryForm() {
             {/* Main character name */}
             <div>
               <label className="block text-sm font-semibold text-slate-800 mb-1">
-                Main character name <span className="text-slate-400">(optional)</span>
+                Main character name{" "}
+                <span className="text-slate-400">(optional)</span>
               </label>
               <input
                 type="text"
@@ -136,7 +153,8 @@ export default function StoryForm() {
                 <span className="text-lg">✨</span>
               </button>
               <p className="mt-2 text-[11px] text-center text-slate-400">
-                Stories are created live with AI and kept friendly, cozy, and safe for kids.
+                Stories are created live with AI and kept friendly, cozy, and
+                safe for kids.
               </p>
             </div>
           </form>
