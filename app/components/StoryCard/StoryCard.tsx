@@ -1,5 +1,8 @@
 interface StoryCardProps {
-  story: string;
+  story: {
+    title: string;
+    body: string;
+  };
 }
 
 export default function StoryCard({ story }: StoryCardProps) {
@@ -16,13 +19,13 @@ export default function StoryCard({ story }: StoryCardProps) {
       <div className="relative flex items-center gap-3 mb-6">
         <span className="text-3xl">✨</span>
         <h2 className="text-2xl sm:text-3xl font-extrabold text-purple-700 drop-shadow">
-          Your Magical Story
+         {story.title}
         </h2>
       </div>
 
       {/* Story Content */}
       <div className="relative text-slate-800 whitespace-pre-line leading-relaxed text-base sm:text-lg font-medium space-y-3">
-        {story}
+        {story.body}
       </div>
 
       {/* Bottom illustrations */}

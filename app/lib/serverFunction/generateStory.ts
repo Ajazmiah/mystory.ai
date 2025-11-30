@@ -24,6 +24,7 @@ make sure you follow the requirements below
 
 Requirements:
 - Age: The story should be for a ${age} years old reading level
+- Title: Have a title for the story
 - Genre: the story line should be about ${genre}
 - Number of main characters: ${numCharacters}
 - Main character name: ${mainCharacterName || "You can choose a cute name"
@@ -32,7 +33,12 @@ Requirements:
 - Length: The story shold be ${numPages} pages long. 1 page is 1700 character at 15px font size
 - Avoid:  violent, romantic, political, or adult content
 
-Return ONLY the story text. No explanations.
+Return ONLY valid JSON in this format:
+
+{
+  "title": "Your story title",
+  "body": "Full story text here..."
+}
 
 
 `;
@@ -46,10 +52,14 @@ Return ONLY the story text. No explanations.
       temperature: 0.9,
     });
 
+    console.log("RESPONSE FROM GENERATE STORY-", response)
     // ✅ Extract text
-    const story = response.output_text;
+    const raw = response.output_text;
 
-    return story;
+    // Parse JSON safely
+    const story = JSON.parse(raw);
+
+    return story
   } catch (error) {
     console.error("Story generation error:", error);
     return String(error) + " something went wrong";
