@@ -1,34 +1,13 @@
-"use client";
 
-import { useState } from "react";
 
 export default function StoryForm() {
-//   const [genre, setGenre] = useState("Adventure");
-//   const [numCharacters, setNumCharacters] = useState(2);
-//   const [age, setAge] = useState(7);
-//   const [mainCharacterName, setMainCharacterName] = useState("");
-//   const [pageNumber, setPageNumber] = useState(1);
 
-  async function generateStory() {
-    // try {
-    //   const res = await fetch("/api/create-story", {
-    //     method: "POST",
-    //     headers: { "Content-Type": "application/json" },
-    //     body: JSON.stringify({
-    //       genre,
-    //       age,
-    //       numCharacters,
-    //       mainCharacterName,
-    //     }),
-    //   });
-
-    //   if (!res.ok) throw new Error("Failed to generate story");
-
-    //   const story = await res.json();
-    //   console.log(story);
-    // } catch (err) {}
-  }
-
+    const story = {
+        story: {
+            title: '',
+            body: ''
+        }
+    }
   return (
     <main className="min-h-screen bg-gradient-to-br from-sky-100 via-purple-100 to-pink-100 flex items-center justify-center px-4">
       <div className="w-full max-w-xl">
@@ -54,13 +33,8 @@ export default function StoryForm() {
           {/* Form */}
           <form
             className="space-y-4 sm:space-y-5"
-            // onSubmit={(e) => {
-            //   e.preventDefault();
-            //   // You’ll call your /api/generate-story here later
-            //   generateStory();
-            // }}
             method="GET"
-            action={'/story'}
+            action={"/story"}
           >
             {/* Age */}
             <div>
@@ -73,7 +47,7 @@ export default function StoryForm() {
                   min={3}
                   max={12}
                   defaultValue={3}
-                 
+                  name="age"
                   className="w-24 rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-400 bg-white"
                 />
                 <span className="text-xs text-slate-500">
@@ -93,7 +67,6 @@ export default function StoryForm() {
                   max={10}
                   defaultValue={1}
                   name="numPages"
-                  
                   className="w-24 rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-400 bg-white"
                 />
                 <span className="text-xs text-slate-500">
@@ -116,9 +89,7 @@ export default function StoryForm() {
                   defaultValue={1}
                   className="flex-1 accent-purple-500"
                 />
-                <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-purple-100 text-purple-700 font-bold text-sm">
-           
-                </span>
+                <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-purple-100 text-purple-700 font-bold text-sm"></span>
               </div>
               <p className="mt-1 text-xs text-slate-500">
                 Choose how many heroes will star in this adventure 🌟
@@ -132,7 +103,7 @@ export default function StoryForm() {
               </label>
               <div className="relative">
                 <select
-                  defaultValue={'Animals'}
+                  defaultValue={"Animals"}
                   name="genre"
                   className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm pr-8 focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-400"
                 >
@@ -160,7 +131,7 @@ export default function StoryForm() {
               </label>
               <input
                 type="text"
-                defaultValue={'Maya'}
+                defaultValue={"Maya"}
                 name="mainCharacterName"
                 placeholder="e.g. Maya, Leo, Princess Zara…"
                 className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-400 placeholder:text-slate-300"

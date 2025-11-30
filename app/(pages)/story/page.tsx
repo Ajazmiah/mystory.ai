@@ -12,11 +12,15 @@ type StoryPageProps = {
 };
 
 export default async function Story({ searchParams }: StoryPageProps) {
-  const genre = searchParams.genre;
-  const age = searchParams.age;
-  const numCharacters = searchParams.numCharacters;
-  const mainCharacterName = searchParams.mainCharacterName;
-  const numPages = searchParams.numPages;
+  const resolved = await searchParams;
+
+  const genre = resolved.genre ?? "";
+  const age = Number(resolved.age);
+  const numCharacters = Number(resolved.numCharacters);
+  const mainCharacterName = resolved.mainCharacterName ?? "";
+  const numPages = Number(resolved.numPages);
+
+  console.log("SEARCH P", resolved);
 
   const story = await GenerateStory({
     genre: genre,

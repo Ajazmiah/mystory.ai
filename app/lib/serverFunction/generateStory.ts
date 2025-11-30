@@ -1,3 +1,4 @@
+"use server"
 import { openai } from "../openai";
 
 type GenerateStoryOptions = {
@@ -17,23 +18,25 @@ export async function GenerateStory({
 }: GenerateStoryOptions): Promise<string> {
   try {
     const prompt = `
-You are a friendly children's storyteller.
-
-Write a magical, cozy story for a child.
+You are a great children's storyteller like Dr. Seuss, Roald Dahl, Beatrix Potter, Eric Carle, and A.A. Milne.
+I want you tell create a story line that will keep the child engaged and the story should have an actual story line and a message that kids can learn.
+make sure you follow the requirements below
 
 Requirements:
-- Age: ${age} years old
-- Genre: ${genre}
+- Age: The story should be for a ${age} years old reading level
+- Genre: the story line should be about ${genre}
 - Number of main characters: ${numCharacters}
-- Main character name (optional): ${
-      mainCharacterName || "You can choose a cute name"
-    }
+- Main character name: ${mainCharacterName || "You can choose a cute name"
+      }
 - Tone: positive, gentle, imaginative, safe for kids
-- Length: around 350-600 words
-- Avoid: anything scary, violent, romantic, political, or adult content
+- Length: The story shold be ${numPages} pages long. You can assume a page is 11 by 11 but the font should be 16px since its for children
+- Avoid:  violent, romantic, political, or adult content
 
 Return ONLY the story text. No explanations.
+
+
 `;
+    console.log("PROMPT", prompt)
 
     // ✅ Call OpenAI Responses API
     const response = await openai.responses.create({
