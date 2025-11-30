@@ -29,7 +29,7 @@ Requirements:
 - Main character name: ${mainCharacterName || "You can choose a cute name"
       }
 - Tone: positive, gentle, imaginative, safe for kids
-- Length: The story shold be ${numPages} pages long. You can assume a page is 11 by 11 but the font should be 16px since its for children
+- Length: The story shold be ${numPages} pages long. 1 page is 1700 character at 15px font size
 - Avoid:  violent, romantic, political, or adult content
 
 Return ONLY the story text. No explanations.
