@@ -14,11 +14,17 @@ export default function Header() {
   
           {/* Navigation */}
           <nav className="hidden sm:flex items-center gap-6 text-sm font-medium text-slate-700">
-            <a
-              href="#create"
+          <a
+              href="/"
               className="hover:text-purple-600 transition-colors"
             >
-              Create Story
+              Home
+            </a>
+            <a
+              href="/generate"
+              className="hover:text-purple-600 transition-colors"
+            >
+              Generate Story
             </a>
             <a
               href="#examples"

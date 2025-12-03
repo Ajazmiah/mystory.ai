@@ -1,13 +1,4 @@
-
-
 export default function StoryForm() {
-
-    const story = {
-        story: {
-            title: '',
-            body: ''
-        }
-    }
   return (
     <main className="min-h-screen bg-gradient-to-br from-sky-100 via-purple-100 to-pink-100 flex items-center justify-center px-4">
       <div className="w-full max-w-xl">
@@ -48,7 +39,7 @@ export default function StoryForm() {
                   max={12}
                   defaultValue={3}
                   name="age"
-                  className="w-24 rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-400 bg-white"
+                  className="w-24 text-black rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-400 bg-white"
                 />
                 <span className="text-xs text-slate-500">
                   We&apos;ll keep the story easy and fun to read 💫
@@ -67,7 +58,7 @@ export default function StoryForm() {
                   max={10}
                   defaultValue={1}
                   name="numPages"
-                  className="w-24 rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-400 bg-white"
+                  className="w-24 rounded-xl text-black border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-400 bg-white"
                 />
                 <span className="text-xs text-slate-500">
                   We&apos;ll keep the story easy and fun to read 💫
@@ -105,7 +96,7 @@ export default function StoryForm() {
                 <select
                   defaultValue={"Animals"}
                   name="genre"
-                  className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm pr-8 focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-400"
+                  className="w-full text-black rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm pr-8 focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-400"
                 >
                   <option>Adventure</option>
                   <option>Fantasy</option>
@@ -126,7 +117,7 @@ export default function StoryForm() {
             {/* Main character name */}
             <div>
               <label className="block text-sm font-semibold text-slate-800 mb-1">
-                Main character name{" "}
+                Main character name{}
                 <span className="text-slate-400">(optional)</span>
               </label>
               <input
@@ -134,7 +125,7 @@ export default function StoryForm() {
                 defaultValue={"Maya"}
                 name="mainCharacterName"
                 placeholder="e.g. Maya, Leo, Princess Zara…"
-                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-400 placeholder:text-slate-300"
+                className="w-full text-black rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-400 placeholder:text-slate-300"
               />
               <p className="mt-1 text-xs text-slate-500">
                 Leave this empty and we&apos;ll pick a cute name for you 💖

@@ -29,5 +29,7 @@ export default async function Story({ searchParams }: StoryPageProps) {
     mainCharacterName,
     numPages,
   });
+
+
   return <StoryCard story={story} />;
 }

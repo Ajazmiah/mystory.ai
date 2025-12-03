@@ -18,21 +18,27 @@ export async function GenerateStory({
 }: GenerateStoryOptions): Promise<string> {
   try {
     const prompt = `
-You are a great children's storyteller like Dr. Seuss, Roald Dahl, Beatrix Potter, Eric Carle, and A.A. Milne.
-I want you tell create a story line that will keep the child engaged and the story should have an actual story line and a message that kids can learn.
-make sure you follow the requirements below
+You are a book writer who writes novels. I need you to write a short book for children. The requirements are outlined below. Follow them as it is. 
 
 Requirements:
-- Age: The story should be for a ${age} years old reading level
+- Age: The book should be for a ${age} year old reading level
+- Title: Have a title for the book
 - Genre: the story line should be about ${genre}
 - Number of main characters: ${numCharacters}
 - Main character name: ${mainCharacterName || "You can choose a cute name"
       }
 - Tone: positive, gentle, imaginative, safe for kids
-- Length: The story shold be ${numPages} pages long. 1 page is 1700 character at 15px font size
+- Length: The book shold be ${numPages} pages long. 1 page should have 1700 characters
+- Produce at least ${1700 * numPages} characters of output.
 - Avoid:  violent, romantic, political, or adult content
+- Make sure to have good paragraph seperation and book like style 
 
-Return ONLY the story text. No explanations.
+Return ONLY valid JSON in this format:
+
+{
+  "title": "Your story title",
+  "body": "Full story text here..."
+}
 
 
 `;
@@ -46,10 +52,14 @@ Return ONLY the story text. No explanations.
       temperature: 0.9,
     });
 
+    console.log("RESPONSE FROM GENERATE STORY-", response)
     // ✅ Extract text
-    const story = response.output_text;
+    const raw = response.output_text;
 
-    return story;
+    // Parse JSON safely
+    const story = JSON.parse(raw);
+
+    return story
   } catch (error) {
     console.error("Story generation error:", error);
     return String(error) + " something went wrong";
