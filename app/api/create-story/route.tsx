@@ -1,4 +1,4 @@
-import { GenerateStory } from "@/app/lib/serverFunction/generateStory";
+import { GenerateStory } from "@/app/lib/serverActions/generateStory";
 import { NextResponse } from "next/server";
 
 export async function POST(req: Request) {

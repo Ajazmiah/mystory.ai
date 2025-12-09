@@ -1,4 +1,5 @@
 "use server"
+import { callOpenAi } from "@/app/utils/openAIApiCall";
 import { openai } from "../openai";
 
 type GenerateStoryOptions = {
@@ -44,13 +45,9 @@ Return ONLY valid JSON in this format:
 `;
     console.log("PROMPT", prompt)
 
-    // ✅ Call OpenAI Responses API
-    const response = await openai.responses.create({
-      model: "gpt-4.1-mini",
-      input: prompt,
-      max_output_tokens: 900,
-      temperature: 0.9,
-    });
+
+
+    const response = await callOpenAi(prompt)
 
     console.log("RESPONSE FROM GENERATE STORY-", response)
     // ✅ Extract text

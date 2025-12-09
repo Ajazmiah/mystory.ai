@@ -1,5 +1,5 @@
 import StoryCard from "@/app/components/StoryCard/StoryCard";
-import { GenerateStory } from "@/app/lib/serverFunction/generateStory";
+import { GenerateStory } from "@/app/lib/serverActions/generateStory";
 
 type StoryPageProps = {
   searchParams: {
