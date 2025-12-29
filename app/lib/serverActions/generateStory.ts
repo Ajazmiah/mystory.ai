@@ -1,6 +1,7 @@
-"use server"
+"use server";
 import { callOpenAi } from "@/app/utils/openAIApiCall";
 import { openai } from "../openai";
+import { Story } from "@/app/types/types";
 
 type GenerateStoryOptions = {
   genre: string;
@@ -16,7 +17,7 @@ export async function GenerateStory({
   numCharacters,
   mainCharacterName,
   numPages,
-}: GenerateStoryOptions): Promise<string> {
+}: GenerateStoryOptions): Promise<Story | string> {
   try {
     const prompt = `
 You are a book writer who writes novels. I need you to write a short book for children. The requirements are outlined below. Follow them as it is. 
@@ -26,8 +27,7 @@ Requirements:
 - Title: Have a title for the book
 - Genre: the story line should be about ${genre}
 - Number of main characters: ${numCharacters}
-- Main character name: ${mainCharacterName || "You can choose a cute name"
-      }
+- Main character name: ${mainCharacterName || "You can choose a cute name"}
 - Tone: positive, gentle, imaginative, safe for kids
 - Length: The book shold be ${numPages} pages long. 1 page should have 1700 characters
 - Produce at least ${1700 * numPages} characters of output.
@@ -43,20 +43,17 @@ Return ONLY valid JSON in this format:
 
 
 `;
-    console.log("PROMPT", prompt)
 
+    const response = await callOpenAi(prompt);
 
-
-    const response = await callOpenAi(prompt)
-
-    console.log("RESPONSE FROM GENERATE STORY-", response)
     // ✅ Extract text
     const raw = response.output_text;
 
     // Parse JSON safely
     const story = JSON.parse(raw);
 
-    return story
+
+    return story;
   } catch (error) {
     console.error("Story generation error:", error);
     return String(error) + " something went wrong";

@@ -1,5 +1,7 @@
 import StoryCard from "@/app/components/StoryCard/StoryCard";
 import { GenerateStory } from "@/app/lib/serverActions/generateStory";
+import { console } from "inspector";
+import { Story } from "@/app/types/types";
 
 type StoryPageProps = {
   searchParams: {
@@ -11,6 +13,11 @@ type StoryPageProps = {
   };
 };
 
+type storyType = {
+  title: string;
+  body: string;
+};
+
 export default async function Story({ searchParams }: StoryPageProps) {
   const resolved = await searchParams;
 
@@ -20,9 +27,7 @@ export default async function Story({ searchParams }: StoryPageProps) {
   const mainCharacterName = resolved.mainCharacterName ?? "";
   const numPages = Number(resolved.numPages);
 
-  console.log("SEARCH P", resolved);
-
-  const story = await GenerateStory({
+  const genStory = await GenerateStory({
     genre: genre,
     age: Number(age),
     numCharacters: Number(numCharacters),
@@ -30,6 +35,16 @@ export default async function Story({ searchParams }: StoryPageProps) {
     numPages,
   });
 
+  if (typeof genStory === "string") {
+    // handle error case
+    throw new Error(genStory);
+  }
 
+  const story = {
+    title: genStory.title,
+    body: genStory.body,
+  };
+
+  console.log("SEARCH PARAMS:", story.title);
   return <StoryCard story={story} />;
 }
