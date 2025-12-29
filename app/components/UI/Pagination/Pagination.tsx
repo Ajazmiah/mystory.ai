@@ -60,6 +60,14 @@ function Pagination({ storyChunks }: PaginationProps) {
         >
           {storyChunks[inView]}
         </div>
+        <div className="mt-8 flex justify-center">
+            <a
+              href="/generate"
+              className="bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold py-3 px-6 rounded-2xl shadow-lg shadow-purple-300/40 hover:from-purple-600 hover:to-pink-600 transition-all active:scale-[0.97]"
+            >
+              Generate quiz ✨
+            </a>
+          </div>
       </div>
 
       {/* Pagination Controls */}
