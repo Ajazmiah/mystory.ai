@@ -14,7 +14,6 @@ function StoryPage({ storyBody }: storyBodyProps) {
     chunks.push(storyBody.slice(i, i + size));
   }
 
-  console.log("MOCK", chunks);
   return (
     <div>
       <Pagination storyChunks={chunks} />

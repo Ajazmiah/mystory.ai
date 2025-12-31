@@ -1,7 +1,7 @@
 import StoryCard from "@/app/components/StoryCard/StoryCard";
-import { GenerateStory } from "@/app/lib/serverActions/generateStory";
+import { generateFromPrompt } from "@/app/lib/serverActions/generateStory";
+import { getPrompt } from "@/app/utils/prompts";
 import { console } from "inspector";
-
 
 type StoryPageProps = {
   searchParams: {
@@ -27,13 +27,15 @@ export default async function Story({ searchParams }: StoryPageProps) {
   const mainCharacterName = resolved.mainCharacterName ?? "";
   const numPages = Number(resolved.numPages);
 
-  const genStory = await GenerateStory({
+  const prompt = getPrompt("generateStory", {
+    age: age,
     genre: genre,
-    age: Number(age),
-    numCharacters: Number(numCharacters),
-    mainCharacterName,
-    numPages,
+    numCharacters: numCharacters,
+    mainCharacterName: mainCharacterName,
+    numPages: numPages,
   });
+
+  const genStory = await generateFromPrompt(prompt);
 
   if (typeof genStory === "string") {
     // handle error case
