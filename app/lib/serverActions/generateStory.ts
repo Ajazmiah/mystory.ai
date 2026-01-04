@@ -1,10 +1,9 @@
 "use server";
 import { callOpenAi } from "@/app/utils/openAIApiCall";
-import { openai } from "../openai";
-import { Story } from "@/app/types/types";
+import { Story, Questions } from "@/app/types/types";
 
 
-export async function generateFromPrompt(prompt: string): Promise<Story | string> {
+export async function generateFromPrompt(prompt: string): Promise<Story | string | Questions> {
   try {
 
     const response = await callOpenAi(prompt);

@@ -13,3 +13,10 @@ export interface StoryPromptProps {
   export interface QuestionPromptProps {
     numQuestions: number;
   }
+
+  export interface Questions {
+    questions: {
+      question: string;
+      options: string[];
+    }[];
+  }

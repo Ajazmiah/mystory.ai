@@ -16,7 +16,7 @@ function StoryPage({ storyBody }: storyBodyProps) {
 
   return (
     <div>
-      <Pagination storyChunks={chunks} />
+      <Pagination storyChunks={chunks} fullStory={storyBody} />
     </div>
   );
 }
