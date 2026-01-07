@@ -13,10 +13,7 @@ export function getPrompt(
     props: QuestionPromptProps
   ): string;
   
-  export function getPrompt(
-    type: PromptType,
-    props: StoryPromptProps | QuestionPromptProps
-  ): string {
+  export function getPrompt(type: PromptType,props: StoryPromptProps | QuestionPromptProps): string {
     switch (type) {
       case "generateStory": {
         const {
@@ -53,24 +50,20 @@ export function getPrompt(
       }
   
       case "generateQuestions": {
-        const { numQuestions } = props as QuestionPromptProps;
+        const { numQuestions, story } = props as QuestionPromptProps;
   
         return `
-  Based on the provided story, generate ${numQuestions} multiple choice questions.
+  Based on the provided story ${story}, generate ${numQuestions} multiple choice questions.
   
-  Return ONLY valid JSON in this format:
+  Return ONLY valid JSON in this format
   
-  [
-    {
-      "question": "Question text here",
-      "options": [
-        "Option A",
-        "Option B",
-        "Option C",
-        "Option D"
-      ]
-    }
-  ]
+   Format EXACTLY like this:
+[
+  {
+    "question": "string",
+    "options": ["string", "string", "string", "string"]
+  }
+]
         `;
       }
   

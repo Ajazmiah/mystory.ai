@@ -13,7 +13,7 @@ export default function StoryCard({ story }: StoryCardProps) {
 
   return (
     <Page title={story.title}>
-      <StoryPage storyBody={story.body} />
+      <StoryPage storyBody={story.body} title={story.title} />
     </Page>
   );
 }

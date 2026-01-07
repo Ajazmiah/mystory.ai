@@ -1,13 +1,23 @@
 "use client";
+import { GenerateQuestion } from "@/app/lib/serverActions/generateQuestions";
+import { redirect } from "next/dist/server/api-utils";
+import { title } from "process";
 import React from "react";
+import { useRouter } from "next/navigation";
 
 type PaginationProps = {
   storyChunks: string[];
-  fullStory?: string;
+  fullStory?: {
+    title: string;
+    storyBody: string;
+  };
 };
 
-function Pagination({ storyChunks }: PaginationProps) {
+function Pagination({ storyChunks,fullStory }: PaginationProps) {
   const [inView, setInview] = React.useState(0);
+
+
+  const router = useRouter();
 
   function handleNext() {
     if (inView >= storyChunks.length - 1) {
@@ -66,7 +76,7 @@ function Pagination({ storyChunks }: PaginationProps) {
         <div className="mt-8 flex justify-center">
             <button
               type="button"
-              onClick={() => alert("Quiz generation not implemented yet.")}
+              onClick={() => router.push("story/quiz")}
               className="bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold py-3 px-6 rounded-2xl shadow-lg shadow-purple-300/40 hover:from-purple-600 hover:to-pink-600 transition-all active:scale-[0.97]"
             >
               Generate quiz ✨

@@ -7,11 +7,17 @@ export async function generateFromPrompt(prompt: string): Promise<Story | string
   try {
 
     const response = await callOpenAi(prompt);
+    console.log('response from openai:', response);
     // ✅ Extract text
     const raw = response.output_text;
     // Parse JSON safely
-    const output = JSON.parse(raw);
+    const outputRes = JSON.parse(raw);
 
+    const output = {
+      id: outputRes.id,
+      ...outputRes,
+
+    }
     return output;
   } catch (error) {
     console.error("Story generation error:", error);

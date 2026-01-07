@@ -13,11 +13,6 @@ type StoryPageProps = {
   };
 };
 
-type storyType = {
-  title: string;
-  body: string;
-};
-
 export default async function Story({ searchParams }: StoryPageProps) {
   const resolved = await searchParams;
 

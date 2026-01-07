@@ -4,9 +4,10 @@ import Pagination from "../UI/Pagination/Pagination";
 
 type storyBodyProps = {
   storyBody: string;
+  title: string
 };
 
-function StoryPage({ storyBody }: storyBodyProps) {
+function StoryPage({ storyBody, title }: storyBodyProps) {
   const chunks = [];
   const size = 1600;
 
@@ -16,7 +17,7 @@ function StoryPage({ storyBody }: storyBodyProps) {
 
   return (
     <div>
-      <Pagination storyChunks={chunks} fullStory={storyBody} />
+      <Pagination storyChunks={chunks} fullStory={{title, storyBody}} />
     </div>
   );
 }
