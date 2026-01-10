@@ -62,6 +62,7 @@ export function getPrompt(
   {
     "question": "string",
     "options": ["string", "string", "string", "string"]
+    "correct_answer": "string"
   }
 ]
         `;
