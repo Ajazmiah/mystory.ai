@@ -1,5 +1,5 @@
 export interface Story {
-  id: string;
+  openAiStoryId: string;
   title: string;
   body: string;
 }
@@ -16,16 +16,16 @@ export interface QuestionPromptProps {
   numQuestions: number;
 }
 
-export interface Questions {
-  questions: {
-    question: string;
-    options: string[];
-  }[];
-}
+
 
 export interface Question {
 
+  id?: string;
   question: string;
   options: string[];
 
+}
+
+export interface Questions {
+  questions: Question[];
 }
