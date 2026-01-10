@@ -42,6 +42,6 @@ export default async function Story({ searchParams }: StoryPageProps) {
     body: genStory.body,
   };
 
-  console.log("SEARCH PARAMS:", story.title);
+  console.log("SEARCH PARAMS:", genStory);
   return <StoryCard story={story} />;
 }

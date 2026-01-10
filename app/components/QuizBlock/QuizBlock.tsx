@@ -3,6 +3,14 @@ import React from 'react';
 import { Question } from '@/app/types/types';
 
 function QuizBlock({ questions }: { questions: Question[] }) {
+
+
+
+
+  const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    console.log(e.target.value);
+  }
+
   return (
     <ul className='text-black'>
       {questions.map((q: Question, index: number) => (
@@ -16,7 +24,7 @@ function QuizBlock({ questions }: { questions: Question[] }) {
                   name={`question-${index}`} // ensures one selection per question
                   value={option}
                   checked={false} // Placeholder, should be managed via state
-                
+                    onChange={onChange}
                   className="accent-blue-500"
                 />
                 <span className='ml-2'> {option}</span>

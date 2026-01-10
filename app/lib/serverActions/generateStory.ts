@@ -14,10 +14,11 @@ export async function generateFromPrompt(prompt: string): Promise<Story | string
     const outputRes = JSON.parse(raw);
 
     const output = {
-      id: outputRes.id,
+      openAiStoryId: response.id,
       ...outputRes,
 
     }
+    console.log('Parsed output:', output);
     return output;
   } catch (error) {
     console.error("Story generation error:", error);
