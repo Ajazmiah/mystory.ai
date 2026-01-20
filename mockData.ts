@@ -1,3 +1,4 @@
+import { Question } from '@/app/types/types';
 export const storyMocks = [
     {
       id: "1",
@@ -19,3 +20,5 @@ export const storyMocks = [
     },
   ];
   
+
+  export let QuestionMocks = null

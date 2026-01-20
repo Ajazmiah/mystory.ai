@@ -1,3 +1,4 @@
+'use server';
 import { getPrompt } from "@/app/utils/prompts";
 import { generateFromPrompt } from "./generateStory";
 

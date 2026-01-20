@@ -1,7 +1,4 @@
 "use client";
-import { GenerateQuestion } from "@/app/lib/serverActions/generateQuestions";
-import { redirect } from "next/dist/server/api-utils";
-import { title } from "process";
 import React from "react";
 import { useRouter } from "next/navigation";
 
@@ -13,7 +10,7 @@ type PaginationProps = {
   };
 };
 
-function Pagination({ storyChunks,fullStory }: PaginationProps) {
+function Pagination({ storyChunks}: PaginationProps) {
   const [inView, setInview] = React.useState(0);
 
 
