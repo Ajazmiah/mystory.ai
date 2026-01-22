@@ -1,16 +1,14 @@
 "use client";
 import React from "react";
 import { useRouter } from "next/navigation";
+import { Story } from "@/app/types/types";
 
-type PaginationProps = {
-  storyChunks: string[];
-  fullStory?: {
-    title: string;
-    storyBody: string;
-  };
+interface PaginationProps {
+  story: Story,
+  storyChunks: string[]
 };
 
-function Pagination({ storyChunks}: PaginationProps) {
+function Pagination({ story, storyChunks}: PaginationProps) {
   const [inView, setInview] = React.useState(0);
 
 
@@ -73,7 +71,7 @@ function Pagination({ storyChunks}: PaginationProps) {
         <div className="mt-8 flex justify-center">
             <button
               type="button"
-              onClick={() => router.push("story/quiz")}
+              onClick={() => router.push("story/quiz/"+story.id)}
               className="bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold py-3 px-6 rounded-2xl shadow-lg shadow-purple-300/40 hover:from-purple-600 hover:to-pink-600 transition-all active:scale-[0.97]"
             >
               Generate quiz ✨

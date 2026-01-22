@@ -1,59 +1,59 @@
 {
   "1": [
     {
-      "id": "1-q1",
+      "id": "q1",
       "question": "Who noticed the star falling from the sky?",
       "options": [
-        "The village mayor",
+        "A villager named Sam",
         "A curious child named Eli",
-        "A group of travelers",
+        "The village chief",
         "No one noticed"
       ],
       "correct_answer": "A curious child named Eli"
     },
     {
-      "id": "1-q2",
-      "question": "Why had the star fallen to the ground?",
+      "id": "q2",
+      "question": "What was the star doing when Eli found it?",
       "options": [
-        "It was lost while guiding travelers",
-        "It ran out of light",
-        "It was chased by the moon",
-        "It wanted to visit the village"
+        "Sleeping quietly",
+        "Glowing softly and humming",
+        "Floating above the trees",
+        "Shining brightly and blinking"
       ],
-      "correct_answer": "It was lost while guiding travelers"
+      "correct_answer": "Glowing softly and humming"
     },
     {
-      "id": "1-q3",
-      "question": "What effect did the star's light have on the villagers?",
+      "id": "q3",
+      "question": "Why had the star fallen to the village?",
+      "options": [
+        "It was tired from guiding travelers and lost its strength",
+        "It was hiding from the moon",
+        "It wanted to visit the village",
+        "It was pushed by the wind"
+      ],
+      "correct_answer": "It was tired from guiding travelers and lost its strength"
+    },
+    {
+      "id": "q4",
+      "question": "What effect did the star’s light have on the villagers?",
       "options": [
         "Made them sleepy",
-        "Made them calmer and more hopeful",
+        "Made them feel calmer and more hopeful",
         "Made them scared",
-        "Made them feel cold"
+        "Made them forget their troubles"
       ],
-      "correct_answer": "Made them calmer and more hopeful"
+      "correct_answer": "Made them feel calmer and more hopeful"
     },
     {
-      "id": "1-q4",
-      "question": "What did Eli have to do to save the star?",
+      "id": "q5",
+      "question": "What did Eli have to do to help the star return to the sky?",
       "options": [
-        "Give it water",
-        "Find a magic potion",
-        "Climb the highest hill and release it back into the sky",
-        "Hide it from the villagers"
+        "Throw it into a river",
+        "Climb the highest hill and release it before sunrise",
+        "Ask the village chief for help",
+        "Build a fire to guide it"
       ],
-      "correct_answer": "Climb the highest hill and release it back into the sky"
-    },
-    {
-      "id": "1-q5",
-      "question": "How did the village change after the star returned to the sky?",
-      "options": [
-        "It became colder",
-        "It became warmer, kinder, and more connected",
-        "It became quieter",
-        "It became darker"
-      ],
-      "correct_answer": "It became warmer, kinder, and more connected"
+      "correct_answer": "Climb the highest hill and release it before sunrise"
     }
   ],
   "2": [

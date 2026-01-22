@@ -12,7 +12,7 @@ async function Quiz({ params }: { params: Promise<{ storyid: string }> }) {
   const story = storyMocks.find((s) => s.id === storyid)!;
 
   const prompt = getPrompt("generateQuestions", {
-    story: story.storyBody,
+    story: story.body,
     numQuestions: 5,
   });
 
@@ -45,7 +45,7 @@ async function Quiz({ params }: { params: Promise<{ storyid: string }> }) {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      storyid,
+      id:storyid,
       questions: formattedQuestions,
     }),
   });

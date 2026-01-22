@@ -14,7 +14,7 @@ export async function generateFromPrompt(prompt: string): Promise<Story | string
     const outputRes = JSON.parse(raw);
 
     const output = {
-      openAiStoryId: response.id,
+      id: response.output[0].id,
       ...outputRes,
 
     }

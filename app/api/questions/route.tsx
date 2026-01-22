@@ -14,7 +14,7 @@ export async function POST(req: Request) {
 
   console.log("__BODY___", body)
 
-  const { storyId, questions } = body;
+  const { id, questions } = body;
 
   let data:FormattedQuestions= {};
 

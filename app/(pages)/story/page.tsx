@@ -38,6 +38,7 @@ export default async function Story({ searchParams }: StoryPageProps) {
   }
 
   const story = {
+    id: genStory.id,
     title: genStory.title,
     body: genStory.body,
   };

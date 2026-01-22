@@ -1,5 +1,5 @@
 export interface Story {
-  openAiStoryId: string;
+  id: string;
   title: string;
   body: string;
 }

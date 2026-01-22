@@ -1,11 +1,9 @@
 import Page from "../Page/Page";
 import StoryPage from "./StoryPage";
+import { Story } from "@/app/types/types";
 
 interface StoryCardProps {
-  story: {
-    title: string;
-    body: string;
-  };
+  story: Story;
 }
 
 export default function StoryCard({ story }: StoryCardProps) {
@@ -13,7 +11,7 @@ export default function StoryCard({ story }: StoryCardProps) {
 
   return (
     <Page title={story.title}>
-      <StoryPage storyBody={story.body} title={story.title} />
+      <StoryPage story={story} />
     </Page>
   );
 }
