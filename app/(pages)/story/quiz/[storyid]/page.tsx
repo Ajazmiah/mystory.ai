@@ -10,6 +10,7 @@ async function Quiz({ params }: { params: Promise<{ storyid: string }> }) {
   const { storyid } = await params;
 
   const story = storyMocks.find((s) => s.id === storyid)!;
+  // GET THE STORIES FROM stories.json
 
   const prompt = getPrompt("generateQuestions", {
     story: story.body,

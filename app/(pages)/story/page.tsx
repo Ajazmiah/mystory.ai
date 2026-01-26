@@ -1,5 +1,6 @@
 import StoryCard from "@/app/components/StoryCard/StoryCard";
 import { generateFromPrompt } from "@/app/lib/serverActions/generateStory";
+import { saveStories } from "@/app/lib/serverActions/saveStories";
 import { getPrompt } from "@/app/utils/prompts";
 import { console } from "inspector";
 
@@ -42,6 +43,8 @@ export default async function Story({ searchParams }: StoryPageProps) {
     title: genStory.title,
     body: genStory.body,
   };
+
+  await saveStories({story})
 
   console.log("SEARCH PARAMS:", genStory);
   return <StoryCard story={story} />;
