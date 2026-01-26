@@ -112,5 +112,62 @@
       ],
       "correct_answer": "Bravery is choosing to keep going despite fear"
     }
+  ],
+  "msg_0b4b4125f5f7df23006976f4b5507c8191bf094164d6c33595": [
+    {
+      "id": "q1",
+      "question": "What color were Messi's favorite shoes?",
+      "options": [
+        "Blue",
+        "Red",
+        "Green",
+        "Yellow"
+      ],
+      "correct_answer": "Red"
+    },
+    {
+      "id": "q2",
+      "question": "Who greeted Messi when he arrived at Sunny School?",
+      "options": [
+        "Ms. Sun",
+        "Mr. Moon",
+        "Ms. Star",
+        "Mr. Cloud"
+      ],
+      "correct_answer": "Ms. Sun"
+    },
+    {
+      "id": "q3",
+      "question": "What did Messi draw with his crayons?",
+      "options": [
+        "A big, round apple",
+        "A tall tower",
+        "A brave little dog",
+        "A smiling animal"
+      ],
+      "correct_answer": "A big, round apple"
+    },
+    {
+      "id": "q4",
+      "question": "What activity did Messi do after drawing?",
+      "options": [
+        "Singing a happy song",
+        "Building a tower",
+        "Listening to a story",
+        "Eating snack"
+      ],
+      "correct_answer": "Singing a happy song"
+    },
+    {
+      "id": "q5",
+      "question": "How did Messi feel about his first day at school?",
+      "options": [
+        "Proud and brave",
+        "Scared and sad",
+        "Tired and bored",
+        "Angry and upset"
+      ],
+      "correct_answer": "Proud and brave"
+    }
   ]
 }
