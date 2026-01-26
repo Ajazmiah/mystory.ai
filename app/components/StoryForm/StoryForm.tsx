@@ -1,4 +1,29 @@
 export default function StoryForm() {
+  const storyTopics = [
+    "Adventure",
+    "Friendship",
+    "Kindness",
+    "Bravery",
+    "Animals",
+    "Magic",
+    "Fantasy",
+    "Mystery",
+    "Exploration",
+    "Journey",
+    "Discovery",
+    "Dinosaurs",
+    "Dragons",
+    "Unicorns",
+    "Ocean",
+    "Forest",
+    "Dreams",
+    "Wishes",
+    "Family",
+    "School",
+    "Imagination",
+    "Creativity",
+  ];
+
   return (
     <main className="min-h-screen bg-gradient-to-br from-sky-100 via-purple-100 to-pink-100 flex items-center justify-center px-4">
       <div className="w-full max-w-xl">
@@ -98,12 +123,11 @@ export default function StoryForm() {
                   name="genre"
                   className="w-full text-black rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm pr-8 focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-400"
                 >
-                  <option>Adventure</option>
-                  <option>Fantasy</option>
-                  <option>Animals</option>
-                  <option>Space</option>
-                  <option>Friendship</option>
-                  <option>Mystery</option>
+                  {storyTopics.map((topic) => (
+                    <option key={topic} value={topic}>
+                      {topic}
+                    </option>
+                  ))}
                 </select>
                 <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-400 text-xs">
                   ▼

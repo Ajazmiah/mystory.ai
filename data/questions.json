@@ -1,0 +1,116 @@
+{
+  "1": [
+    {
+      "id": "q1",
+      "question": "Who noticed the star falling from the sky?",
+      "options": [
+        "A villager named Sam",
+        "A curious child named Eli",
+        "The village chief",
+        "No one noticed"
+      ],
+      "correct_answer": "A curious child named Eli"
+    },
+    {
+      "id": "q2",
+      "question": "What was the star doing when Eli found it?",
+      "options": [
+        "Sleeping quietly",
+        "Glowing softly and humming",
+        "Floating above the trees",
+        "Shining brightly and blinking"
+      ],
+      "correct_answer": "Glowing softly and humming"
+    },
+    {
+      "id": "q3",
+      "question": "Why had the star fallen to the village?",
+      "options": [
+        "It was tired from guiding travelers and lost its strength",
+        "It was hiding from the moon",
+        "It wanted to visit the village",
+        "It was pushed by the wind"
+      ],
+      "correct_answer": "It was tired from guiding travelers and lost its strength"
+    },
+    {
+      "id": "q4",
+      "question": "What effect did the star’s light have on the villagers?",
+      "options": [
+        "Made them sleepy",
+        "Made them feel calmer and more hopeful",
+        "Made them scared",
+        "Made them forget their troubles"
+      ],
+      "correct_answer": "Made them feel calmer and more hopeful"
+    },
+    {
+      "id": "q5",
+      "question": "What did Eli have to do to help the star return to the sky?",
+      "options": [
+        "Throw it into a river",
+        "Climb the highest hill and release it before sunrise",
+        "Ask the village chief for help",
+        "Build a fire to guide it"
+      ],
+      "correct_answer": "Climb the highest hill and release it before sunrise"
+    }
+  ],
+  "2": [
+    {
+      "id": "q1",
+      "question": "Where did the small wooden boat originally live?",
+      "options": [
+        "In the open sea",
+        "Along a peaceful river",
+        "In a harbor",
+        "On a mountain lake"
+      ],
+      "correct_answer": "Along a peaceful river"
+    },
+    {
+      "id": "q2",
+      "question": "What did the little boat dream about?",
+      "options": [
+        "Returning to the dock",
+        "Sailing on the open sea",
+        "Being repaired by sailors",
+        "Flying above the river"
+      ],
+      "correct_answer": "Sailing on the open sea"
+    },
+    {
+      "id": "q3",
+      "question": "What caused the boat to be carried away from the river?",
+      "options": [
+        "A flood",
+        "A powerful storm",
+        "A strong sailor",
+        "A sudden calm"
+      ],
+      "correct_answer": "A powerful storm"
+    },
+    {
+      "id": "q4",
+      "question": "How did the boat react when it first entered unfamiliar waters?",
+      "options": [
+        "It felt excited and confident",
+        "It panicked and feared breaking",
+        "It immediately turned back",
+        "It sank quickly"
+      ],
+      "correct_answer": "It panicked and feared breaking"
+    },
+    {
+      "id": "q5",
+      "question": "What lesson did the boat learn by the end of its journey?",
+      "options": [
+        "Bravery is the absence of fear",
+        "It's best to always stay tied to the dock",
+        "Bravery is choosing to keep going despite fear",
+        "The river is safer than the ocean"
+      ],
+      "correct_answer": "Bravery is choosing to keep going despite fear"
+    }
+  ]
+}
