@@ -1,3 +1,5 @@
+"use client";
+import { useState } from "react";
 export default function StoryForm() {
   const storyTopics = [
     "Adventure",
@@ -23,6 +25,8 @@ export default function StoryForm() {
     "Imagination",
     "Creativity",
   ];
+
+  const [range, setRange] = useState(1);
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-sky-100 via-purple-100 to-pink-100 flex items-center justify-center px-4">
@@ -94,7 +98,7 @@ export default function StoryForm() {
             {/* Number of characters */}
             <div>
               <label className="block text-sm font-semibold text-slate-800 mb-1">
-                Number of main characters
+                Number of characters
               </label>
               <div className="flex items-center gap-3">
                 <input
@@ -102,10 +106,11 @@ export default function StoryForm() {
                   min={1}
                   max={5}
                   name="numCharacters"
-                  defaultValue={1}
+                  value={range}
+                  onChange={(e) => setRange(+e.target.value)}
                   className="flex-1 accent-purple-500"
                 />
-                <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-purple-100 text-purple-700 font-bold text-sm"></span>
+                <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-purple-100 text-purple-700 font-bold text-sm">{range}</span>
               </div>
               <p className="mt-1 text-xs text-slate-500">
                 Choose how many heroes will star in this adventure 🌟

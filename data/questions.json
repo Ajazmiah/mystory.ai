@@ -112,5 +112,176 @@
       ],
       "correct_answer": "Bravery is choosing to keep going despite fear"
     }
+  ],
+  "msg_0b4b4125f5f7df23006976f4b5507c8191bf094164d6c33595": [
+    {
+      "id": "q1",
+      "question": "What color were Messi's favorite shoes?",
+      "options": [
+        "Blue",
+        "Red",
+        "Green",
+        "Yellow"
+      ],
+      "correct_answer": "Red"
+    },
+    {
+      "id": "q2",
+      "question": "Who greeted Messi when he arrived at Sunny School?",
+      "options": [
+        "Ms. Sun",
+        "Mr. Moon",
+        "Ms. Star",
+        "Mr. Cloud"
+      ],
+      "correct_answer": "Ms. Sun"
+    },
+    {
+      "id": "q3",
+      "question": "What did Messi draw with his crayons?",
+      "options": [
+        "A big, round apple",
+        "A tall tower",
+        "A brave little dog",
+        "A smiling animal"
+      ],
+      "correct_answer": "A big, round apple"
+    },
+    {
+      "id": "q4",
+      "question": "What activity did Messi do after drawing?",
+      "options": [
+        "Singing a happy song",
+        "Building a tower",
+        "Listening to a story",
+        "Eating snack"
+      ],
+      "correct_answer": "Singing a happy song"
+    },
+    {
+      "id": "q5",
+      "question": "How did Messi feel about his first day at school?",
+      "options": [
+        "Proud and brave",
+        "Scared and sad",
+        "Tired and bored",
+        "Angry and upset"
+      ],
+      "correct_answer": "Proud and brave"
+    }
+  ],
+  "msg_085cadb47b8d031c00699d4cec6f14819798722447408f8c6b": [
+    {
+      "id": "q1",
+      "question": "What did Parvin hold when she went outside to explore the garden?",
+      "options": [
+        "A watering can",
+        "Her favorite stuffed bunny",
+        "A basket of tomatoes",
+        "A butterfly net"
+      ],
+      "correct_answer": "Her favorite stuffed bunny"
+    },
+    {
+      "id": "q2",
+      "question": "Which plant did Parvin help to plant in the garden?",
+      "options": [
+        "Tomatoes",
+        "Carrots",
+        "Sunflower seeds",
+        "Daisies"
+      ],
+      "correct_answer": "Sunflower seeds"
+    },
+    {
+      "id": "q3",
+      "question": "What did Parvin imagine the roses in the garden represented?",
+      "options": [
+        "Her brothers",
+        "Her sisters",
+        "Her grandma and grandpa",
+        "The butterflies"
+      ],
+      "correct_answer": "Her grandma and grandpa"
+    },
+    {
+      "id": "q4",
+      "question": "What animal did Parvin find under the big oak tree?",
+      "options": [
+        "A bird",
+        "A rabbit",
+        "A tiny squirrel",
+        "A butterfly"
+      ],
+      "correct_answer": "A tiny squirrel"
+    },
+    {
+      "id": "q5",
+      "question": "What did Parvin say to her family at the end of the day?",
+      "options": [
+        "Thank you for the garden",
+        "Thank you for making my world so magical",
+        "Goodnight and sweet dreams",
+        "I love the butterflies"
+      ],
+      "correct_answer": "Thank you for making my world so magical"
+    }
+  ],
+  "msg_0dbc7a75cfe2b6ae00699d5869b0ec81958d421207baa0d55e": [
+    {
+      "id": "q1",
+      "question": "Where does Maya the bunny live?",
+      "options": [
+        "In a big city",
+        "In a big, green forest",
+        "On a farm",
+        "In a desert"
+      ],
+      "correct_answer": "In a big, green forest"
+    },
+    {
+      "id": "q2",
+      "question": "Who does Maya meet first by the sparkling river?",
+      "options": [
+        "Lucy the ladybug",
+        "Sammy the squirrel",
+        "Toby the turtle",
+        "A singing bird"
+      ],
+      "correct_answer": "Toby the turtle"
+    },
+    {
+      "id": "q3",
+      "question": "What does Lucy the ladybug invite Maya to do?",
+      "options": [
+        "Look at the butterflies",
+        "Climb the oak tree",
+        "Splash in the river",
+        "Pick flowers"
+      ],
+      "correct_answer": "Look at the butterflies"
+    },
+    {
+      "id": "q4",
+      "question": "What does Sammy the squirrel show Maya?",
+      "options": [
+        "His nest",
+        "His acorn treasure",
+        "A pile of leaves",
+        "His climbing skills"
+      ],
+      "correct_answer": "His acorn treasure"
+    },
+    {
+      "id": "q5",
+      "question": "How does Maya feel as the sun starts to set?",
+      "options": [
+        "Sad and lonely",
+        "Happy and warm inside",
+        "Tired and bored",
+        "Scared and cold"
+      ],
+      "correct_answer": "Happy and warm inside"
+    }
   ]
 }

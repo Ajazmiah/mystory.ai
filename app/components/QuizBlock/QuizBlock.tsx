@@ -111,9 +111,6 @@ function QuizBlock({
     <ul className="text-black">
       {Object.entries(questions).map(([storyId, storyQuestions]) => (
         <li key={storyId} className="mb-8">
-          {/* Optional story header */}
-          <h2 className="text-lg font-bold mb-4">Story {storyId}</h2>
-
           <ul className="space-y-6">
             {storyQuestions.map((q, index) => (
               <li key={q.id}>
