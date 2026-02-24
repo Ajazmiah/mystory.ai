@@ -56,9 +56,8 @@ async function Quiz({ params }: { params: Promise<{ storyid: string }> }) {
 
   return (
     <div>
-      <Page title={story?.title}>
+      <Page title={`Quiz on ${story?.title}`}>
         <div className="prose prose-lg max-w-none">
-          <h2>Quiz for "{story?.title}"</h2>
           <ol className="list-decimal ml-6">
             <QuizBlock questions={formattedQuestions} storyId={storyid} />
           </ol>
