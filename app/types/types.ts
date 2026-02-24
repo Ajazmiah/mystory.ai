@@ -33,7 +33,7 @@ export interface Questions {
 
 export interface QuizAnswer {
 
-  [questionId:string]: string;
+  [questionId: string]: string;
 }
 
 export type AnswersYouChoose = {

@@ -23,6 +23,7 @@ export default async function Story({ searchParams }: StoryPageProps) {
   const mainCharacterName = resolved.mainCharacterName ?? "";
   const numPages = Number(resolved.numPages);
 
+
   const prompt = getPrompt("generateStory", {
     age: age,
     genre: genre,
