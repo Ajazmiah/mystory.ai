@@ -1,6 +1,7 @@
 import StoryCard from "@/app/components/StoryCard/StoryCard";
 import { generateFromPrompt } from "@/app/lib/serverActions/generateStory";
 import { saveStories } from "@/app/lib/serverActions/saveStories";
+import { Story } from "@/app/types/types";
 import { getPrompt } from "@/app/utils/prompts";
 import { console } from "inspector";
 
@@ -32,6 +33,12 @@ export default async function Story({ searchParams }: StoryPageProps) {
     numPages: numPages,
   });
 
+  type genStoryType = {
+    id: number,
+    title:string,
+    body:string
+  }
+
   const genStory = await generateFromPrompt(prompt);
 
   if (typeof genStory === "string") {
@@ -40,9 +47,9 @@ export default async function Story({ searchParams }: StoryPageProps) {
   }
 
   const story = {
-    id: genStory.id,
-    title: genStory.title,
-    body: genStory.body,
+    id: (genStory as Story).id,
+    title: (genStory as Story).title,
+    body: (genStory as Story).body,
   };
 
   await saveStories({story})
