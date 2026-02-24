@@ -283,5 +283,62 @@
       ],
       "correct_answer": "Happy and warm inside"
     }
+  ],
+  "msg_080507024fcbd57200699d787bc17081928a28cc48712cdecf": [
+    {
+      "id": "q1",
+      "question": "Where did Ajaz and Mia go to play on the sunny morning?",
+      "options": [
+        "To the beach",
+        "To the big garden behind Ajaz’s house",
+        "To the mountains",
+        "To the playground"
+      ],
+      "correct_answer": "To the big garden behind Ajaz’s house"
+    },
+    {
+      "id": "q2",
+      "question": "What did Ajaz and Mia follow inside the garden?",
+      "options": [
+        "A path made of shiny stones",
+        "A trail of leaves",
+        "A wooden fence",
+        "A line of ants"
+      ],
+      "correct_answer": "A path made of shiny stones"
+    },
+    {
+      "id": "q3",
+      "question": "What did Mia pick up from the pond?",
+      "options": [
+        "A shiny pebble",
+        "A colorful leaf",
+        "A small fish",
+        "A feather"
+      ],
+      "correct_answer": "A shiny pebble"
+    },
+    {
+      "id": "q4",
+      "question": "What was special about the little door at the base of the big tree?",
+      "options": [
+        "It was painted bright blue with stars and moons",
+        "It was made of gold",
+        "It led to a secret cave",
+        "It was locked with a key"
+      ],
+      "correct_answer": "It was painted bright blue with stars and moons"
+    },
+    {
+      "id": "q5",
+      "question": "What did Ajaz and Mia find inside the tiny room behind the door?",
+      "options": [
+        "Soft cushions and colorful books",
+        "A treasure chest full of gold",
+        "A magical garden tool",
+        "A cage with birds"
+      ],
+      "correct_answer": "Soft cushions and colorful books"
+    }
   ]
 }
