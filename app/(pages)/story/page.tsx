@@ -1,9 +1,10 @@
 import StoryCard from "@/app/components/StoryCard/StoryCard";
 import { generateFromPrompt } from "@/app/lib/serverActions/generateStory";
 import { saveStories } from "@/app/lib/serverActions/saveStories";
-import { Story as StoryType} from "@/app/types/types";
+import { Story as StoryType } from "@/app/types/types";
 import { getPrompt } from "@/app/utils/prompts";
 import { console } from "inspector";
+import { supabase } from "@/app/lib/supabase";
 
 type StoryPageProps = {
   searchParams: {
@@ -24,7 +25,6 @@ export default async function Story({ searchParams }: StoryPageProps) {
   const mainCharacterName = resolved.mainCharacterName ?? "";
   const numPages = Number(resolved.numPages);
 
-
   const prompt = getPrompt("generateStory", {
     age: age,
     genre: genre,
@@ -34,10 +34,10 @@ export default async function Story({ searchParams }: StoryPageProps) {
   });
 
   type genStoryType = {
-    id: number,
-    title:string,
-    body:string
-  }
+    id: number;
+    title: string;
+    body: string;
+  };
 
   const genStory = await generateFromPrompt(prompt);
 
@@ -52,8 +52,14 @@ export default async function Story({ searchParams }: StoryPageProps) {
     body: (genStory as StoryType).body,
   };
 
-  await saveStories({story})
+  await saveStories({ story });
 
-  console.log("SEARCH PARAMS:", genStory);
+  await supabase.from("stories").insert([
+    {
+      title: (genStory as StoryType).title,
+      body: (genStory as StoryType).body,
+    },
+  ]);
+
   return <StoryCard story={story} />;
 }
