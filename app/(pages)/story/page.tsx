@@ -3,7 +3,6 @@ import { generateFromPrompt } from "@/app/lib/serverActions/generateStory";
 import { saveStories } from "@/app/lib/serverActions/saveStories";
 import { Story as StoryType } from "@/app/types/types";
 import { getPrompt } from "@/app/utils/prompts";
-import { console } from "inspector";
 import { supabase } from "@/app/lib/supabase";
 
 type StoryPageProps = {

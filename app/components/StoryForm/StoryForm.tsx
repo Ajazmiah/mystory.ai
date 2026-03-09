@@ -1,4 +1,5 @@
 "use client";
+import { createStory } from "@/app/lib/serverActions/createStory";
 import { useState } from "react";
 export default function StoryForm() {
   const storyTopics = [
@@ -53,8 +54,7 @@ export default function StoryForm() {
           {/* Form */}
           <form
             className="space-y-4 sm:space-y-5"
-            method="GET"
-            action={"/story"}
+            action={createStory}
           >
             {/* Age */}
             <div>
