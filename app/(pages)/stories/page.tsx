@@ -13,6 +13,7 @@ export default async function StoriesPage() {
   const { data: stories, error } = await supabase
     .from("stories")
     .select("id,title,body")
+    .limit(2)
     .order("id", { ascending: false });
 
   if (error) {
