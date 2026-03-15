@@ -73,7 +73,7 @@ function Pagination({ story, storyChunks}: PaginationProps) {
             <button
               type="button"
               disabled={isOnLastPage}
-              onClick={() => router.push("story/quiz/"+story.id)}
+              onClick={() => router.push("/story/quiz/"+story.id)}
               className=" disabled:cursor-not-allowed  disabled:from-gray-300 disabled:to-gray-400 bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold py-3 px-6 rounded-2xl shadow-lg shadow-purple-300/40 hover:from-purple-600 hover:to-pink-600 transition-all active:scale-[0.97]"
             >
               {isOnLastPage ? 'Finish the story to generate quiz'  : 'Generate quiz ✨'}
