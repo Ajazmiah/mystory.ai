@@ -7,7 +7,6 @@ interface QuizBlockProps {
   id: string;
   question: string;
   options: string[];
-  correct_answer: string;
 }
 
 function QuizBlock({

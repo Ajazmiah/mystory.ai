@@ -10,12 +10,6 @@ import { supabase } from "@/app/lib/supabase";
 async function Quiz({ params }: { params: Promise<{ storyid: string }> }) {
   const { storyid } = await params;
 
-  // GET THE STORIES FROM stories.json
-  // const DATA_PATH = path.join(process.cwd(), "data/stories.json");
-  // const file = await fs.readFile(DATA_PATH, "utf-8");
-  // const data = JSON.parse(file);
-  // const story = data.find((s: Story) => s.id === storyid)!;
-
   const { data:storyBody, error } = await supabase
     .from("stories")
     .select("body, id, title")
@@ -41,10 +35,13 @@ async function Quiz({ params }: { params: Promise<{ storyid: string }> }) {
 
    
 
-  const formattedQuestions = questionsArray.map((q: Question, i: number) => ({
+  const formattedQuestions = questionsArray.map((q: Question, i: number) => {
+    const { correct_answer, ...rest } = q; // remove correct_answer
+    return {
       id: `q${i + 1}`,
-      ...q,
-    }))
+      ...rest,
+    };
+  });
   
 
   await supabase.from('stories').update({questions: questionsArray}).eq("id",storyid ).single();
