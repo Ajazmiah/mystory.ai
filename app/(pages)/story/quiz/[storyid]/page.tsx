@@ -39,12 +39,16 @@ async function Quiz({ params }: { params: Promise<{ storyid: string }> }) {
 
   console.log(questionsArray)
 
+   
+
   const formattedQuestions = {
     [storyid]: questionsArray.map((q: Question, i: number) => ({
       id: `q${i + 1}`,
       ...q,
     })),
   };
+
+  await supabase.from('stories').update({questions: questionsArray}).eq("id",storyid ).single();
 
   console.log('formatted', formattedQuestions)
 
