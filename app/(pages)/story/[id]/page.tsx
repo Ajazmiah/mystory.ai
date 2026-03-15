@@ -20,5 +20,7 @@ export default async function Story({ params }: PageProps) {
     notFound();
   }
 
+  console.log("SUPA", data)
+
   return <StoryCard story={data} />;
 }

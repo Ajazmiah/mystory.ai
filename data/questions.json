@@ -340,5 +340,62 @@
       ],
       "correct_answer": "Soft cushions and colorful books"
     }
+  ],
+  "5a0a3622-e475-461e-ac79-7bc2c0619be8": [
+    {
+      "id": "q1",
+      "question": "What is unique about Messi the fox?",
+      "options": [
+        "He has shiny, golden fur",
+        "He can fly",
+        "He talks like a human",
+        "He changes colors"
+      ],
+      "correct_answer": "He has shiny, golden fur"
+    },
+    {
+      "id": "q2",
+      "question": "What were Messi and Luna looking for on their adventure?",
+      "options": [
+        "The magical rainbow pond",
+        "A hidden treasure",
+        "The tallest tree",
+        "A wise old owl"
+      ],
+      "correct_answer": "The magical rainbow pond"
+    },
+    {
+      "id": "q3",
+      "question": "Who did Messi and Luna help by a slippery rock?",
+      "options": [
+        "A little turtle named Tilly",
+        "A family of birds",
+        "A busy ant",
+        "A glowing mushroom"
+      ],
+      "correct_answer": "A little turtle named Tilly"
+    },
+    {
+      "id": "q4",
+      "question": "What did Luna do at the rainbow pond?",
+      "options": [
+        "Dipped her paw into the water and giggled",
+        "Climbed a tree to get a better view",
+        "Sang a song to the birds",
+        "Found a glowing flower"
+      ],
+      "correct_answer": "Dipped her paw into the water and giggled"
+    },
+    {
+      "id": "q5",
+      "question": "What did Messi, Luna, and Tilly see along the way to Tilly’s home?",
+      "options": [
+        "Sparkling butterflies and colorful mushrooms",
+        "A family of rabbits",
+        "A hidden cave full of treasure",
+        "A rainbow-colored bird"
+      ],
+      "correct_answer": "Sparkling butterflies and colorful mushrooms"
+    }
   ]
 }
