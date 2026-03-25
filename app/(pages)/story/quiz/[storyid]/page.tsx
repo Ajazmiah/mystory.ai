@@ -10,15 +10,13 @@ import { supabase } from "@/app/lib/supabase";
 async function Quiz({ params }: { params: Promise<{ storyid: string }> }) {
   const { storyid } = await params;
 
-  const { data:storyBody, error } = await supabase
+  const { data: storyBody, error } = await supabase
     .from("stories")
     .select("body, id, title")
     .eq("id", storyid)
     .single();
 
-    console.log("BODYY", storyBody)
-
-
+  console.log("BODYY", storyBody);
 
   // - TODO// if the story does not have generated questions than generate questions
   const prompt = getPrompt("generateQuestions", {
@@ -31,9 +29,7 @@ async function Quiz({ params }: { params: Promise<{ storyid: string }> }) {
     (item) => item && item.question && Array.isArray(item.options)
   );
 
-  console.log(questionsArray)
-
-   
+  console.log(questionsArray);
 
   const formattedQuestions = questionsArray.map((q: Question, i: number) => {
     const { correct_answer, ...rest } = q; // remove correct_answer
@@ -42,14 +38,24 @@ async function Quiz({ params }: { params: Promise<{ storyid: string }> }) {
       ...rest,
     };
   });
-  
+  const formattedQuestionsWithCorrectAnswers = questionsArray.map(
+    (q: Question, i: number) => {
+      return {
+        id: `q${i + 1}`,
+        ...q,
+      };
+    }
+  );
 
-  await supabase.from('stories').update({questions: questionsArray}).eq("id",storyid ).single();
+  const data = await supabase
+    .from("stories")
+    .update({ questions: formattedQuestionsWithCorrectAnswers })
+    .eq("id", storyid)
+    .select()
+    .single();
 
-  console.log('formatted', formattedQuestions)
-
-
-
+  console.log("formatted", formattedQuestionsWithCorrectAnswers);
+  console.log('sotry with questions', data)
 
   return (
     <div>

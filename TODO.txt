@@ -1,0 +1,2 @@
+//insie checkAnsers.js get the questions and answers and check the ansers
+// get the answers from supabase 
