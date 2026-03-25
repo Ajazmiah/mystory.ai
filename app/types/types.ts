@@ -15,7 +15,9 @@ export interface QuestionPromptProps {
   story: string;
   numQuestions: number;
 }
-
+export interface QuestionAnswers  {
+  [questionId: string]: string;
+};
 
 
 export interface Question {

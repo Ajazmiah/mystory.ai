@@ -1,22 +1,19 @@
 "use client";
 import { checkAnswers } from "@/app/lib/serverActions/checkAnsers";
 import React, { useState } from "react";
-import { AnswersYouChoose } from "@/app/types/types";
+import { AnswersYouChoose, Questions } from "@/app/types/types";
 
 interface QuizBlockProps {
-  [storyId: string]: {
-    id: string;
-    question: string;
-    options: string[];
-    correct_answer: string;
-  }[];
+  id: string;
+  question: string;
+  options: string[];
 }
 
 function QuizBlock({
   questions,
   storyId,
 }: {
-  questions: QuizBlockProps;
+  questions: QuizBlockProps[];
   storyId: string;
 }) {
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -109,35 +106,33 @@ function QuizBlock({
 
   return (
     <ul className="text-black">
-      {Object.entries(questions).map(([storyId, storyQuestions]) => (
-        <li key={storyId} className="mb-8">
-          <ul className="space-y-6">
-            {storyQuestions.map((q, index) => (
-              <li key={q.id}>
-                <p className="font-medium mb-2">
-                  {index + 1}. {q.question}
-                </p>
+      <li key={storyId} className="mb-8">
+        <ul className="space-y-6">
+          {questions.map((q, index) => (
+            <li key={q.id}>
+              <p className="font-medium mb-2">
+                {index + 1}. {q.question}
+              </p>
 
-                <div className="flex flex-col space-y-2">
-                  {q.options.map((option, optIndex) => (
-                    <label key={optIndex} className="flex items-center gap-2">
-                      <input
-                        type="radio"
-                        name={q.id} // one answer per question
-                        value={option}
-                        checked={answers[q.id] === option}
-                        onChange={onChange}
-                        className="accent-blue-500"
-                      />
-                      <span>{option}</span>
-                    </label>
-                  ))}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </li>
-      ))}
+              <div className="flex flex-col space-y-2">
+                {q.options.map((option, optIndex) => (
+                  <label key={optIndex} className="flex items-center gap-2">
+                    <input
+                      type="radio"
+                      name={q.id} // one answer per question
+                      value={option}
+                      checked={answers[q.id] === option}
+                      onChange={onChange}
+                      className="accent-blue-500"
+                    />
+                    <span>{option}</span>
+                  </label>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </li>
 
       <button
         onClick={handleSubmit}

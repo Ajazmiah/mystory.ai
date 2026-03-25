@@ -5,19 +5,22 @@ import { getPrompt } from "@/app/utils/prompts";
 import { Question, Story } from "@/app/types/types";
 import fs from "fs/promises";
 import path from "path";
-
+import { supabase } from "@/app/lib/supabase";
 
 async function Quiz({ params }: { params: Promise<{ storyid: string }> }) {
   const { storyid } = await params;
 
-  // GET THE STORIES FROM stories.json
-  const DATA_PATH = path.join(process.cwd(), "data/stories.json");
-  const file = await fs.readFile(DATA_PATH, "utf-8");
-  const data = JSON.parse(file);
-  const story = data.find((s: Story) => s.id === storyid)!;
+  const { data: storyBody, error } = await supabase
+    .from("stories")
+    .select("body, id, title")
+    .eq("id", storyid)
+    .single();
 
+  console.log("BODYY", storyBody);
+
+  // - TODO// if the story does not have generated questions than generate questions
   const prompt = getPrompt("generateQuestions", {
-    story: story.body,
+    story: storyBody?.body,
     numQuestions: 5,
   });
 
@@ -26,40 +29,40 @@ async function Quiz({ params }: { params: Promise<{ storyid: string }> }) {
     (item) => item && item.question && Array.isArray(item.options)
   );
 
-  const formattedQuestions = {
-    [storyid]: questionsArray.map((q: Question, i: number) => ({
-      id: `q${i + 1}`,
-      ...q,
-    })),
-  };
+  console.log(questionsArray);
 
-  const questionWithOutCorrectAnswers = questionsArray.map(
-    ({ question, options }, i) => ({
-      [storyid]: {
+  const formattedQuestions = questionsArray.map((q: Question, i: number) => {
+    const { correct_answer, ...rest } = q; // remove correct_answer
+    return {
+      id: `q${i + 1}`,
+      ...rest,
+    };
+  });
+  const formattedQuestionsWithCorrectAnswers = questionsArray.map(
+    (q: Question, i: number) => {
+      return {
         id: `q${i + 1}`,
-        question,
-        options,
-      },
-    })
+        ...q,
+      };
+    }
   );
 
-  const res = await fetch("http://localhost:3000/api/questions", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      id: storyid,
-      questions: formattedQuestions,
-    }),
-  });
+  const data = await supabase
+    .from("stories")
+    .update({ questions: formattedQuestionsWithCorrectAnswers })
+    .eq("id", storyid)
+    .select()
+    .single();
+
+  console.log("formatted", formattedQuestionsWithCorrectAnswers);
+  console.log('sotry with questions', data)
 
   return (
     <div>
-      <Page title={`Quiz on ${story?.title}`}>
+      <Page title={`Quiz on ${storyBody?.title}`}>
         <div className="prose prose-lg max-w-none">
           <ol className="list-decimal ml-6">
-            <QuizBlock questions={formattedQuestions} storyId={storyid} />
+            <QuizBlock questions={formattedQuestions} storyId={storyBody?.id} />
           </ol>
         </div>
       </Page>
