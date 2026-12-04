@@ -1,30 +1,31 @@
 import { QuestionPromptProps, StoryPromptProps } from "../types/types";
+import { storySchema } from "./schema";
 
 type PromptType = "generateStory" | "generateQuestions";
 
 
 export function getPrompt(
-    type: "generateStory",
-    props: StoryPromptProps
-  ): string;
-  
-  export function getPrompt(
-    type: "generateQuestions",
-    props: QuestionPromptProps
-  ): string;
-  
-  export function getPrompt(type: PromptType,props: StoryPromptProps | QuestionPromptProps): string {
-    switch (type) {
-      case "generateStory": {
-        const {
-          age,
-          genre,
-          numCharacters,
-          mainCharacterName,
-          numPages,
-        } = props as StoryPromptProps;
-  
-        return `
+  type: "generateStory",
+  props: StoryPromptProps
+): string;
+
+export function getPrompt(
+  type: "generateQuestions",
+  props: QuestionPromptProps
+): string;
+
+export function getPrompt(type: PromptType, props: StoryPromptProps | QuestionPromptProps): string {
+  switch (type) {
+    case "generateStory": {
+      const {
+        age,
+        genre,
+        numCharacters,
+        mainCharacterName,
+        numPages,
+      } = props as StoryPromptProps;
+
+      return `
   You are a book writer who writes novels. I need you to write a short book for children. The requirements are outlined below. Follow them exactly.
   
   Requirements:
@@ -40,19 +41,19 @@ export function getPrompt(
   - Make the story engaging and age appropriate
   - Use good paragraph separation and a book-like style
   
-  Return ONLY valid JSON in this format:
+  Return ONLY valid JSON in requested format:
   
   {
-    "title": "Your story title",
+    "title": "title of the story",
     "body": "Full story text here..."
   }
         `;
-      }
-  
-      case "generateQuestions": {
-        const { numQuestions, story } = props as QuestionPromptProps;
-  
-        return `
+    }
+
+    case "generateQuestions": {
+      const { numQuestions, story } = props as QuestionPromptProps;
+
+      return `
   Based on the provided story ${story}, generate ${numQuestions} multiple choice questions.
   
   Return ONLY valid JSON in this format
@@ -66,10 +67,9 @@ export function getPrompt(
   }
 ]
         `;
-      }
-  
-      default:
-        throw new Error("Invalid prompt type");
     }
+
+    default:
+      throw new Error("Invalid prompt type");
   }
-  
+}

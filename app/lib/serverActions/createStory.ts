@@ -1,11 +1,10 @@
 "use server";
-
+import { StoryData } from './../../utils/schema';
 import { generateFromPrompt } from "./generateStory";
-import { saveStories } from "./saveStories";
 import { getPrompt } from "@/app/utils/prompts";
 import { supabase } from "@/app/lib/supabase";
 import { redirect } from "next/navigation";
-import { Story as StoryType } from "@/app/types/types";
+
 
 export async function createStory(formData: FormData) {
   const genre = String(formData.get("genre"));
@@ -22,17 +21,20 @@ export async function createStory(formData: FormData) {
     numPages,
   });
 
-  const genStory: unknown = await generateFromPrompt(prompt);
+  const genStory = await generateFromPrompt(prompt);
 
   if (typeof genStory === "string") {
     throw new Error(genStory);
   }
 
+
+  const story = genStory as StoryData
+
   const { data } = await supabase
     .from("stories")
     .insert({
-        title: (genStory as StoryType).title,
-        body: (genStory as StoryType).body,
+      title: story.title,
+      body: story.body,
     })
     .select()
     .single();

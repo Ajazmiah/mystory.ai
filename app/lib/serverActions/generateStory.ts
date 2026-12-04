@@ -1,9 +1,9 @@
-"use server";
+import { questionsData, StoryData } from './../../utils/schema';
 import { callOpenAi } from "@/app/utils/openAIApiCall";
 import { Story, Questions } from "@/app/types/types";
 
 
-export async function generateFromPrompt(prompt: string): Promise<Story | string | Questions> {
+export async function generateFromPrompt(prompt: string): Promise< StoryData | string | questionsData> {
   try {
 
     const response = await callOpenAi(prompt);
@@ -18,7 +18,6 @@ export async function generateFromPrompt(prompt: string): Promise<Story | string
       ...outputRes,
 
     }
-    console.log('Parsed output:', output);
     return output;
   } catch (error) {
     console.error("Story generation error:", error);
