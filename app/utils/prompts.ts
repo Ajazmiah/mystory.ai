@@ -3,7 +3,7 @@ import { QuestionPromptProps, StoryPromptProps } from "../types/types";
 type PromptType = "generateStory" | "generateQuestions";
 export type Prompt = { instructions: string; input: string };
 
-export const WORDS_PER_PAGE = 300;
+export const WORDS_PER_PAGE = 400;
 
 export function getPrompt(type: "generateStory", props: StoryPromptProps): Prompt;
 export function getPrompt(type: "generateQuestions", props: QuestionPromptProps): Prompt;
