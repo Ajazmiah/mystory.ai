@@ -1,6 +1,7 @@
 // app/stories/page.tsx
 import Link from "next/link";
 import { supabase } from "@/app/lib/supabase";
+import { splitStoryIntoPages } from "@/app/utils/storyPages";
 
 type Story = {
   id: number;
@@ -39,7 +40,7 @@ export default async function StoriesPage() {
               {story.title}
             </h2>
             <p className="text-sm text-gray-700 line-clamp-2">
-              {story.body}
+              {splitStoryIntoPages(story.body)[0]}
             </p>
           </Link>
         ))}

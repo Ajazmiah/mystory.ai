@@ -8,12 +8,16 @@ export const storySchema = z.object({
 });
 export type StoryData = z.infer<typeof storySchema>;
 
-// What the model must return when writing a story (Supabase creates the id)
-export const storyOutputSchema = z.object({
-  title: z.string(),
-  body: z.string(),
-});
-export type StoryOutput = z.infer<typeof storyOutputSchema>;
+// What the model must return when writing a story (Supabase creates the id).
+// Built per request so the number of pages always matches what the user picked.
+export const storyOutputSchema = (numPages: number) =>
+  z.object({
+    title: z.string(),
+    pages: z.array(z.string()).length(numPages),
+  });
+
+// What generateStory hands back: pages joined into one body for the `body` column
+export type StoryOutput = { title: string; body: string };
 
 // What the model must return when writing a quiz.
 // Root must be an object (structured outputs don't allow a top-level array).

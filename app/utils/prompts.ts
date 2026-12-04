@@ -33,7 +33,10 @@ Write a story with these details:
 - Genre: ${genre}
 - Number of main characters: ${numCharacters}
 - Main character name: ${mainCharacterName || "choose a cute name"}
-- Length: ${numPages} pages, about ${WORDS_PER_PAGE} words per page (about ${numPages * WORDS_PER_PAGE} words total)
+- Length: ${numPages} pages, about ${WORDS_PER_PAGE} words per page
+
+Return the story as ${numPages} separate pages, one entry per page.
+Each page should end at a natural break (end of a paragraph or scene), and the story should finish on the last page.
 `.trim(),
       };
     }
