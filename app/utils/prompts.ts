@@ -1,72 +1,64 @@
 import { QuestionPromptProps, StoryPromptProps } from "../types/types";
-import { storySchema } from "./schema";
 
 type PromptType = "generateStory" | "generateQuestions";
+export type Prompt = { instructions: string; input: string };
 
+export const WORDS_PER_PAGE = 300;
 
+export function getPrompt(type: "generateStory", props: StoryPromptProps): Prompt;
+export function getPrompt(type: "generateQuestions", props: QuestionPromptProps): Prompt;
 export function getPrompt(
-  type: "generateStory",
-  props: StoryPromptProps
-): string;
-
-export function getPrompt(
-  type: "generateQuestions",
-  props: QuestionPromptProps
-): string;
-
-export function getPrompt(type: PromptType, props: StoryPromptProps | QuestionPromptProps): string {
+  type: PromptType,
+  props: StoryPromptProps | QuestionPromptProps
+): Prompt {
   switch (type) {
     case "generateStory": {
-      const {
-        age,
-        genre,
-        numCharacters,
-        mainCharacterName,
-        numPages,
-      } = props as StoryPromptProps;
+      const { age, genre, numCharacters, mainCharacterName, numPages } =
+        props as StoryPromptProps;
 
-      return `
-  You are a book writer who writes novels. I need you to write a short book for children. The requirements are outlined below. Follow them exactly.
-  
-  Requirements:
-  - Age: The book should be for a ${age} year old reading level
-  - Title: Have a title for the book
-  - Genre: the story line should be about ${genre}
-  - Number of main characters: ${numCharacters}
-  - Main character name: ${mainCharacterName || "You can choose a cute name"}
-  - Tone: positive, gentle, imaginative, safe for kids
-  - Length: The book should be ${numPages} pages long. 1 page should have 1700 characters
-  - Produce at least ${1700 * numPages} characters of output
-  - Avoid: violent, romantic, political, or adult content
-  - Make the story engaging and age appropriate
-  - Use good paragraph separation and a book-like style
-  
-  Return ONLY valid JSON in requested format:
-  
-  {
-    "title": "title of the story",
-    "body": "Full story text here..."
-  }
-        `;
+      return {
+        instructions: `
+You are a children's book author. You write warm, imaginative stories that are safe for kids.
+
+Rules:
+- Tone: positive, gentle, imaginative.
+- Never include violent, romantic, political, or adult content.
+- Match vocabulary and sentence length to the reader's age.
+- Write in a book-like style with a blank line between paragraphs.
+- Give the story a short, catchy title.
+`.trim(),
+        input: `
+Write a story with these details:
+- Reader age: ${age}
+- Genre: ${genre}
+- Number of main characters: ${numCharacters}
+- Main character name: ${mainCharacterName || "choose a cute name"}
+- Length: ${numPages} pages, about ${WORDS_PER_PAGE} words per page (about ${numPages * WORDS_PER_PAGE} words total)
+`.trim(),
+      };
     }
 
     case "generateQuestions": {
       const { numQuestions, story } = props as QuestionPromptProps;
 
-      return `
-  Based on the provided story ${story}, generate ${numQuestions} multiple choice questions.
-  
-  Return ONLY valid JSON in this format
-  
-   Format EXACTLY like this:
-[
-  {
-    "question": "string",
-    "options": ["string", "string", "string", "string"]
-    "correct_answer": "string"
-  }
-]
-        `;
+      return {
+        instructions: `
+You write reading-comprehension quizzes for children's stories.
+
+Rules:
+- Every question must be answerable from the story alone.
+- Each question has exactly 4 options and exactly one correct answer.
+- Use simple wording a young reader can understand.
+- Vary which position holds the correct answer.
+`.trim(),
+        input: `
+Write ${numQuestions} multiple choice questions about this story.
+
+<story>
+${story}
+</story>
+`.trim(),
+      };
     }
 
     default:
