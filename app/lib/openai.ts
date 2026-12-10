@@ -1,4 +1,5 @@
 // lib/openai.ts
+import "server-only";
 import OpenAI from "openai";
 import { env } from "./env";
 
