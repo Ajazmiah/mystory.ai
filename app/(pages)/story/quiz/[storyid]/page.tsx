@@ -24,15 +24,9 @@ async function Quiz({ params }: { params: Promise<{ storyid: string }> }) {
   await supabase.from("stories").update({ questions }).eq("id", storyid);
 
   return (
-    <div>
-      <Page title={`Quiz on ${storyBody?.title}`}>
-        <div className="prose prose-lg max-w-none">
-          <ol className="list-decimal ml-6">
-            <QuizBlock questions={formattedQuestions} storyId={storyBody?.id} />
-          </ol>
-        </div>
-      </Page>
-    </div>
+    <Page title={storyBody.title} eyebrow="Quiz time">
+      <QuizBlock questions={formattedQuestions} storyId={storyBody.id} />
+    </Page>
   );
 }
 

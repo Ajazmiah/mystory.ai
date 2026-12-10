@@ -3,6 +3,6 @@
 import LoadingComponent from "@/app/components/Loading/Loading";
 
 export default function Loading() {
-    return <LoadingComponent loadingText="generating your story" />;
+    return <LoadingComponent loadingText="Writing your story" />;
   }
   
