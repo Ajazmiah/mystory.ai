@@ -12,11 +12,18 @@ export async function createStory(formData: FormData) {
 
   const story = await generateStory({ age, genre, numCharacters, mainCharacterName, numPages });
 
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("stories")
     .insert({ title: story.title, body: story.body })
-    .select()
+    .select("id")
     .single();
+
+  if (error || !data) {
+    console.error("Failed to save story:", error);
+    throw new Error(
+      `Couldn't save the story (Supabase ${error?.code ?? "no data returned"}). Check that the Supabase project is running.`
+    );
+  }
 
   redirect(`/story/${data.id}`);
 }
