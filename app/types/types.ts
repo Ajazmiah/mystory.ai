@@ -8,6 +8,10 @@ export interface StoryPromptProps {
   genre: string;
   numCharacters: number;
   mainCharacterName?: string;
+  /** Names for characters 2..n, in order; empty strings mean "pick one". */
+  characterNames?: string[];
+  /** The reader's own short description of the story they want. */
+  description?: string;
   numPages: number;
 }
 

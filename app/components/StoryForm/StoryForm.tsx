@@ -1,35 +1,42 @@
 "use client";
 
 import { createStory } from "@/app/lib/serverActions/createStory";
+import { useState } from "react";
 import { useFormStatus } from "react-dom";
 import { ChipRadio, FieldLabel, Stepper } from "../UI/Fields/Fields";
+import {
+  AUTO_GENRE,
+  MAX_DESCRIPTION_LENGTH,
+  MAX_PAGES,
+  maxCharactersForPages,
+} from "@/app/utils/storyLimits";
 
-const storyTopics = [
-  "Adventure",
-  "Friendship",
-  "Kindness",
+const characterLabels = ["two", "three", "four", "five"];
+const inputClass =
+  "w-full rounded-2xl border-2 border-ink bg-paper px-4 py-3 font-display text-2xl font-bold placeholder:font-normal placeholder:text-cloud focus:bg-bubble-soft focus:outline-none sm:text-3xl";
+
+// AUTO_GENRE lets the AI work out what the story is about from the story idea.
+const storyGenres = [
+  AUTO_GENRE,
+  "Funny",
+  "Sad",
   "Bravery",
-  "Animals",
-  "Magic",
-  "Fantasy",
-  "Mystery",
-  "Exploration",
-  "Journey",
-  "Discovery",
-  "Dinosaurs",
-  "Dragons",
-  "Unicorns",
-  "Ocean",
-  "Forest",
-  "Dreams",
-  "Wishes",
-  "Family",
-  "School",
-  "Imagination",
-  "Creativity",
+  "Friendship",
+  "Teacher",
+  "Sports",
 ];
 
 export default function StoryForm() {
+  const [numPages, setNumPages] = useState(1);
+  const [numCharacters, setNumCharacters] = useState(1);
+  const maxCharacters = maxCharactersForPages(numPages);
+
+  function handlePagesChange(pages: number) {
+    setNumPages(pages);
+    // Fewer pages can mean fewer allowed characters — trim the extra ones.
+    setNumCharacters((c) => Math.min(c, maxCharactersForPages(pages)));
+  }
+
   return (
     <form className="space-y-7" action={createStory}>
       <div>
@@ -42,10 +49,46 @@ export default function StoryForm() {
           defaultValue="Maya"
           name="mainCharacterName"
           placeholder="Maya, Leo, Captain Zara…"
-          className="w-full rounded-2xl border-2 border-ink bg-paper px-4 py-3 font-display text-2xl font-bold placeholder:font-normal placeholder:text-cloud focus:bg-bubble-soft focus:outline-none sm:text-3xl"
+          className={inputClass}
         />
         <p className="mt-2 text-sm text-ink-soft">
           Leave it empty and we&apos;ll pick a name.
+        </p>
+      </div>
+
+      {Array.from({ length: numCharacters - 1 }, (_, i) => {
+        const id = `characterName${i + 2}`;
+        return (
+          <div key={id}>
+            <FieldLabel htmlFor={id} hint="Optional">
+              Character {characterLabels[i]}
+            </FieldLabel>
+            <input
+              id={id}
+              type="text"
+              name="characterNames"
+              placeholder="Pip, Luna, Mr. Whiskers…"
+              className={inputClass}
+            />
+          </div>
+        );
+      })}
+
+      <div>
+        <FieldLabel htmlFor="description" hint="Optional">
+          Tell us your story idea
+        </FieldLabel>
+        <textarea
+          id="description"
+          name="description"
+          rows={3}
+          maxLength={MAX_DESCRIPTION_LENGTH}
+          placeholder="A shy dragon who is scared of the dark learns to make friends with the stars…"
+          className="w-full resize-none rounded-2xl border-2 border-ink bg-paper px-4 py-3 text-lg placeholder:text-cloud focus:bg-bubble-soft focus:outline-none"
+        />
+        <p className="mt-2 text-sm text-ink-soft">
+          A sentence or two is plenty. It also helps other readers find your
+          story.
         </p>
       </div>
 
@@ -54,15 +97,15 @@ export default function StoryForm() {
           What is it about?
         </legend>
         <div className="flex flex-wrap gap-2">
-          {storyTopics.map((topic) => (
+          {storyGenres.map((genre) => (
             <ChipRadio
-              key={topic}
+              key={genre}
               name="genre"
-              value={topic}
-              defaultChecked={topic === "Animals"}
+              value={genre}
+              defaultChecked={genre === AUTO_GENRE}
               tone="bubble"
             >
-              {topic}
+              {genre}
             </ChipRadio>
           ))}
         </div>
@@ -86,18 +129,20 @@ export default function StoryForm() {
             name="numPages"
             label="Pages"
             min={1}
-            max={10}
-            defaultValue={1}
+            max={MAX_PAGES}
+            value={numPages}
+            onChange={handlePagesChange}
           />
         </div>
         <div>
-          <FieldLabel>Characters</FieldLabel>
+          <FieldLabel hint={`Max ${maxCharacters}`}>Characters</FieldLabel>
           <Stepper
             name="numCharacters"
             label="Characters"
             min={1}
-            max={5}
-            defaultValue={2}
+            max={maxCharacters}
+            value={numCharacters}
+            onChange={setNumCharacters}
           />
         </div>
       </div>

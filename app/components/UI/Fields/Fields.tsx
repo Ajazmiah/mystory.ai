@@ -28,16 +28,27 @@ export function Stepper({
   min,
   max,
   defaultValue,
+  value: controlledValue,
+  onChange,
   unit,
 }: {
   name: string;
   label: string;
   min: number;
   max: number;
-  defaultValue: number;
+  defaultValue?: number;
+  /** Pass `value` + `onChange` to control the stepper from the parent. */
+  value?: number;
+  onChange?: (value: number) => void;
   unit?: (n: number) => string;
 }) {
-  const [value, setValue] = useState(defaultValue);
+  const [internalValue, setInternalValue] = useState(defaultValue ?? min);
+  const value = controlledValue ?? internalValue;
+  const setValue = (update: (v: number) => number) => {
+    const next = update(value);
+    if (controlledValue === undefined) setInternalValue(next);
+    onChange?.(next);
+  };
 
   return (
     <div

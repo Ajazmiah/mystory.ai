@@ -1,4 +1,5 @@
 import { QuestionPromptProps, StoryPromptProps } from "../types/types";
+import { AUTO_GENRE } from "./storyLimits";
 
 type PromptType = "generateStory" | "generateQuestions";
 export type Prompt = { instructions: string; input: string };
@@ -13,8 +14,20 @@ export function getPrompt(
 ): Prompt {
   switch (type) {
     case "generateStory": {
-      const { age, genre, numCharacters, mainCharacterName, numPages } =
+      const { age, genre, numCharacters, mainCharacterName, characterNames = [], description, numPages } =
         props as StoryPromptProps;
+      const otherCharacters = Array.from({ length: numCharacters - 1 }, (_, i) => {
+        const name = characterNames[i];
+        return `- Character ${i + 2} name: ${name || "choose a cute name"}`;
+      }).join("\n");
+
+      // "Auto" isn't a real theme: tell the AI to work it out from the idea instead.
+      const themeLine =
+        genre !== AUTO_GENRE
+          ? `- What it's about: ${genre}`
+          : description
+            ? "- What it's about: decide this yourself from the reader's story idea below"
+            : "- What it's about: your choice, surprise the reader";
 
       return {
         instructions: `
@@ -23,6 +36,7 @@ You are a children's book author. You write warm, imaginative stories that are s
 Rules:
 - Tone: positive, gentle, imaginative.
 - Never include violent, romantic, political, or adult content.
+- Sad stories are allowed, but keep them gentle and always end with comfort and hope.
 - Match vocabulary and sentence length to the reader's age.
 - Write in a book-like style with a blank line between paragraphs.
 - Give the story a short, catchy title.
@@ -30,9 +44,11 @@ Rules:
         input: `
 Write a story with these details:
 - Reader age: ${age}
-- Genre: ${genre}
+${themeLine}
 - Number of main characters: ${numCharacters}
 - Main character name: ${mainCharacterName || "choose a cute name"}
+${otherCharacters}
+${description ? `- Story idea from the reader: ${description}` : ""}
 - Length: ${numPages} pages, about ${WORDS_PER_PAGE} words per page
 
 Return the story as ${numPages} separate pages, one entry per page.
