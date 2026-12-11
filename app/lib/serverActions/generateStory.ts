@@ -1,5 +1,5 @@
 import { callOpenAi } from "@/app/utils/openAIApiCall";
-import { getPrompt } from "@/app/utils/prompts";
+import { getPrompt } from "@/app/utils/prompts/prompts";
 import { joinStoryPages } from "@/app/utils/storyPages";
 import { quizOutputSchema, storyOutputSchema, StoryOutput } from "@/app/utils/schema";
 import { Question, StoryPromptProps } from "@/app/types/types";
