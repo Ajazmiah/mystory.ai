@@ -20,6 +20,7 @@ function QuizBlock({
 }) {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [results, setResults] = useState<{
     score: number;
     answersYouChose: AnswersYouChoose[];
@@ -33,18 +34,31 @@ function QuizBlock({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
+    setError(null);
     try {
       const res = await checkAnswers(answers, storyId);
       setResults(res);
+    } catch {
+      setError("We couldn't check your answers. Please try again.");
     } finally {
       setSubmitting(false);
     }
   };
 
   const answeredCount = Object.keys(answers).length;
+  const allAnswered = answeredCount === questions.length;
+
+  // Start a fresh attempt: clear old answers and results to show the quiz again.
+  const handleRetry = () => {
+    setAnswers({});
+    setResults(null);
+    setError(null);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   if (results) {
     const correct = results.answersYouChose.filter((a) => a.isCorrect).length;
+    const gotAnyWrong = correct < results.answersYouChose.length;
     return (
       <div className="space-y-5">
         <div className="flex items-center gap-5 rounded-[28px] border-2 border-ink bg-sun p-6 shadow-sticker-lg sm:p-8">
@@ -56,7 +70,9 @@ function QuizBlock({
               You got {correct} of {results.answersYouChose.length} right
             </h2>
             <p className="mt-1 text-ink-soft">
-              Check the answers below to see what you missed.
+              {gotAnyWrong
+                ? "Have another go at the ones marked “Not quite”."
+                : "Amazing — every answer is right!"}
             </p>
           </div>
         </div>
@@ -87,15 +103,21 @@ function QuizBlock({
                   {answer.yourAnswer || "No answer"}
                 </span>
               </p>
-              {!answer.isCorrect && (
-                <p className="mt-1">
-                  Right answer:{" "}
-                  <span className="font-bold">{answer.corrrectAnswer}</span>
-                </p>
-              )}
             </li>
           ))}
         </ol>
+
+        {gotAnyWrong && (
+          <div className="flex justify-center pt-2">
+            <button
+              type="button"
+              onClick={handleRetry}
+              className="sticker rounded-2xl bg-bubble px-7 py-3 font-display text-lg font-bold"
+            >
+              Try again
+            </button>
+          </div>
+        )}
       </div>
     );
   }
@@ -138,14 +160,23 @@ function QuizBlock({
         </fieldset>
       ))}
 
+      {error && (
+        <p
+          role="alert"
+          className="rounded-2xl border-2 border-ink bg-berry-soft p-4 font-bold"
+        >
+          {error}
+        </p>
+      )}
+
       <div className="flex flex-col items-center justify-between gap-3 pt-2 sm:flex-row">
         <p className="text-ink-soft">
           {answeredCount} of {questions.length} answered
         </p>
         <button
           type="submit"
-          disabled={submitting}
-          className="sticker rounded-2xl bg-leaf px-7 py-3 font-display text-lg font-bold"
+          disabled={submitting || !allAnswered}
+          className="sticker rounded-2xl bg-leaf px-7 py-3 font-display text-lg font-bold disabled:cursor-not-allowed disabled:opacity-50"
         >
           {submitting ? "Checking…" : "Check my answers"}
         </button>

@@ -41,7 +41,6 @@ export interface QuizAnswer {
 export type AnswersYouChoose = {
   id: string,
   yourAnswer: string;
-  corrrectAnswer: string;
   isCorrect: boolean,
   question: string
 }
