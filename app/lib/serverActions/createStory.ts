@@ -2,6 +2,7 @@
 import { generateStory } from "./generateStory";
 import { supabase } from "@/app/lib/supabase";
 import { redirect } from "next/navigation";
+import { isFlagged } from "@/app/lib/moderation";
 import {
   MAX_DESCRIPTION_LENGTH,
   MAX_PAGES,
@@ -11,7 +12,13 @@ import {
 const clamp = (n: number, min: number, max: number) =>
   Math.min(Math.max(Number.isFinite(n) ? n : min, min), max);
 
-export async function createStory(formData: FormData) {
+/** What the form gets back when no story is made. `null` = no message. */
+export type CreateStoryState = { message: string | null };
+
+export async function createStory(
+  _prevState: CreateStoryState,
+  formData: FormData
+): Promise<CreateStoryState> {
   const genre = String(formData.get("genre"));
   const age = Number(formData.get("age"));
   const mainCharacterName = String(formData.get("mainCharacterName") || "");
@@ -30,6 +37,19 @@ export async function createStory(formData: FormData) {
     .getAll("characterNames")
     .map((name) => String(name).trim())
     .slice(0, numCharacters - 1);
+
+  // Check everything the reader typed before spending a story-writing call.
+  let flagged: boolean;
+  try {
+    flagged = await isFlagged([mainCharacterName, ...characterNames, description ?? ""]);
+  } catch (err) {
+    // Fail closed: if we can't check the text, don't write the story.
+    console.error("Moderation check failed:", err);
+    return { message: "We couldn't check your story idea. Please try again." };
+  }
+  if (flagged) {
+    return { message: "That story idea isn't right for MyStory. Try a different one!" };
+  }
 
   const story = await generateStory({
     age,

@@ -1,7 +1,7 @@
 "use client";
 
 import { createStory } from "@/app/lib/serverActions/createStory";
-import { useState } from "react";
+import { useActionState, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { ChipRadio, FieldLabel, Stepper } from "../UI/Fields/Fields";
 import {
@@ -27,6 +27,8 @@ const storyGenres = [
 ];
 
 export default function StoryForm() {
+  // `state` is whatever createStory last returned; `formAction` submits to it.
+  const [state, formAction] = useActionState(createStory, { message: null });
   const [numPages, setNumPages] = useState(1);
   const [numCharacters, setNumCharacters] = useState(1);
   const maxCharacters = maxCharactersForPages(numPages);
@@ -38,7 +40,7 @@ export default function StoryForm() {
   }
 
   return (
-    <form className="space-y-7" action={createStory}>
+    <form className="space-y-7" action={formAction}>
       <div>
         <FieldLabel htmlFor="mainCharacterName" hint="Optional">
           Who is the hero?
@@ -146,6 +148,15 @@ export default function StoryForm() {
           />
         </div>
       </div>
+
+      {state.message && (
+        <p
+          role="alert"
+          className="rounded-2xl border-2 border-ink bg-berry-soft p-4 font-bold"
+        >
+          {state.message}
+        </p>
+      )}
 
       <div className="flex flex-col-reverse items-stretch gap-4 border-t-2 border-dashed border-cloud pt-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-ink-soft">
