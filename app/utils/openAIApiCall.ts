@@ -8,6 +8,8 @@ type CallOptions<T extends ZodType> = {
   schema: T;
   schemaName: string;
   maxOutputTokens?: number;
+  /** How random the answer is: 0 = same every time, higher = more creative. */
+  temperature?: number;
 };
 
 export async function callOpenAi<T extends ZodType>({
@@ -16,13 +18,14 @@ export async function callOpenAi<T extends ZodType>({
   schema,
   schemaName,
   maxOutputTokens = 900,
+  temperature = 0.9,
 }: CallOptions<T>) {
   const response = await openai.responses.parse({
     model: "gpt-4.1-mini",
     instructions,
     input,
     max_output_tokens: maxOutputTokens,
-    temperature: 0.9,
+    temperature,
     text: { format: zodTextFormat(schema, schemaName) },
   });
 

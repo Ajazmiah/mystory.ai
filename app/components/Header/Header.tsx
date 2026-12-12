@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 type NavItem = {
@@ -8,91 +10,100 @@ type NavItem = {
 };
 
 const navItems: NavItem[] = [
-  { label: "Home", href: "/" },
-  { label: "Generate Story", href: "/generate" },
-  { label: "About", href: "#about" },
+  { label: "Ask", href: "/" },
+  { label: "Make a story", href: "/generate" },
+  { label: "My stories", href: "/stories" },
 ];
-
-const ctaItem: NavItem = {
-  label: "Start Magic ✨",
-  href: "#create",
-};
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
+
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <header className="w-full bg-white backdrop-blur-md border-b border-white/60 shadow-sm">
-      <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-        
-        {/* Logo */}
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-400 to-pink-400 flex items-center justify-center shadow-md">
-            <span className="text-white text-xl font-bold">✨</span>
-          </div>
-          <h1 className="text-2xl font-extrabold text-slate-800 tracking-tight">
-            MyStory<span className="text-purple-500">.ai</span>
-          </h1>
-        </div>
+    <header className="sticky top-0 z-30 border-b-2 border-ink bg-paper">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+        <Link href="/" className="group flex items-center gap-2.5">
+          <Logo />
+          <span className="font-display text-xl font-extrabold tracking-tight">
+            MyStory<span className="text-ink-soft">.ai</span>
+          </span>
+        </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden sm:flex items-center gap-6 text-sm font-medium text-slate-700">
+        <nav className="hidden items-center gap-1 sm:flex" aria-label="Main">
           {navItems.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
-              className="hover:text-purple-600 transition-colors"
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={`rounded-full px-4 py-2 text-sm font-bold transition-colors ${
+                isActive(item.href)
+                  ? "bg-ink text-paper"
+                  : "text-ink hover:bg-sky"
+              }`}
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
-        {/* Desktop CTA */}
-        <div className="hidden sm:block">
-          <a
-            href={ctaItem.href}
-            className="bg-gradient-to-r from-purple-500 to-pink-500 text-white py-2 px-4 rounded-xl shadow-md hover:from-purple-600 hover:to-pink-600 transition-all active:scale-[0.97]"
-          >
-            {ctaItem.label}
-          </a>
-        </div>
-
-        {/* Mobile Hamburger */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="sm:hidden flex flex-col gap-1.5"
-          aria-label="Toggle menu"
+          className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-ink sm:hidden"
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isOpen}
         >
-          <span className={`h-0.5 w-6 bg-slate-800 transition-all ${isOpen ? "rotate-45 translate-y-2" : ""}`} />
-          <span className={`h-0.5 w-6 bg-slate-800 transition-all ${isOpen ? "opacity-0" : ""}`} />
-          <span className={`h-0.5 w-6 bg-slate-800 transition-all ${isOpen ? "-rotate-45 -translate-y-2" : ""}`} />
+          <span
+            className={`h-0.5 w-5 bg-ink transition-transform ${isOpen ? "translate-y-2 rotate-45" : ""}`}
+          />
+          <span
+            className={`h-0.5 w-5 bg-ink transition-opacity ${isOpen ? "opacity-0" : ""}`}
+          />
+          <span
+            className={`h-0.5 w-5 bg-ink transition-transform ${isOpen ? "-translate-y-2 -rotate-45" : ""}`}
+          />
         </button>
       </div>
 
-      {/* Mobile Menu */}
       {isOpen && (
-        <div className="sm:hidden px-4 pb-4 space-y-4 bg-white border-t border-slate-100">
+        <nav
+          className="space-y-1 border-t-2 border-ink px-4 py-3 sm:hidden"
+          aria-label="Main"
+        >
           {navItems.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
-              className="block text-slate-700 hover:text-purple-600"
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={`block rounded-xl px-4 py-3 font-bold ${
+                isActive(item.href) ? "bg-ink text-paper" : "hover:bg-sky"
+              }`}
               onClick={() => setIsOpen(false)}
             >
               {item.label}
-            </a>
+            </Link>
           ))}
-
-          <a
-            href={ctaItem.href}
-            className="block text-center bg-gradient-to-r from-purple-500 to-pink-500 text-white py-2 px-4 rounded-xl shadow-md"
-            onClick={() => setIsOpen(false)}
-          >
-            {ctaItem.label}
-          </a>
-        </div>
+        </nav>
       )}
     </header>
+  );
+}
+
+function Logo() {
+  return (
+    <span
+      aria-hidden
+      className="grid h-9 w-9 -rotate-6 place-items-center rounded-xl border-2 border-ink bg-sun shadow-sticker-sm transition-transform group-hover:rotate-0"
+    >
+      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none">
+        <path
+          d="M4 5.5C4 4.67 4.67 4 5.5 4H11v15H5.5A1.5 1.5 0 0 1 4 17.5v-12ZM13 4h5.5c.83 0 1.5.67 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5H13V4Z"
+          fill="#1A1D3A"
+        />
+        <circle cx="16.5" cy="9" r="1.6" fill="#FFCF3F" />
+      </svg>
+    </span>
   );
 }

@@ -5,15 +5,23 @@ export interface Story {
 }
 export interface StoryPromptProps {
   age: number;
-  genre: string;
   numCharacters: number;
   mainCharacterName?: string;
+  /** Names for characters 2..n, in order; empty strings mean "pick one". */
+  characterNames?: string[];
+  /** The reader's own short description of the story they want (required). */
+  description: string;
   numPages: number;
 }
 
 export interface QuestionPromptProps {
   story: string;
   numQuestions: number;
+}
+
+export interface SafetyPromptProps {
+  /** The reader's story idea to check before writing. */
+  description: string;
 }
 export interface QuestionAnswers  {
   [questionId: string]: string;
@@ -41,7 +49,6 @@ export interface QuizAnswer {
 export type AnswersYouChoose = {
   id: string,
   yourAnswer: string;
-  corrrectAnswer: string;
   isCorrect: boolean,
   question: string
 }

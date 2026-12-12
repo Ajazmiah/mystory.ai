@@ -1,7 +1,13 @@
 import { callOpenAi } from "@/app/utils/openAIApiCall";
-import { getPrompt } from "@/app/utils/prompts";
+import { getPrompt } from "@/app/utils/prompts/prompts";
 import { joinStoryPages } from "@/app/utils/storyPages";
-import { quizOutputSchema, storyOutputSchema, StoryOutput } from "@/app/utils/schema";
+import {
+  quizOutputSchema,
+  SafetyCheck,
+  safetyCheckSchema,
+  storyOutputSchema,
+  StoryOutput,
+} from "@/app/utils/schema";
 import { Question, StoryPromptProps } from "@/app/types/types";
 
 const TOKENS_PER_PAGE = 600; // ~300 words ≈ 400 tokens, plus headroom
@@ -38,4 +44,18 @@ export async function generateQuestions(story: string, numQuestions = 5): Promis
     options: q.options,
     correct_answer: q.options[q.correct_index],
   }));
+}
+
+/** Asks the model whether a story idea is OK for young kids. */
+export async function checkStoryIdea(description: string): Promise<SafetyCheck> {
+  const { instructions, input } = getPrompt("checkSafety", { description });
+
+  return callOpenAi({
+    instructions,
+    input,
+    schema: safetyCheckSchema,
+    schemaName: "safety_check",
+    maxOutputTokens: 150, // one boolean + one sentence
+    temperature: 0, // a yes/no judgment should give the same answer every time
+  });
 }
