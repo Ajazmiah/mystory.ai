@@ -18,6 +18,11 @@ export interface QuestionPromptProps {
   story: string;
   numQuestions: number;
 }
+
+export interface SafetyPromptProps {
+  /** The reader's story idea to check before writing. */
+  description: string;
+}
 export interface QuestionAnswers  {
   [questionId: string]: string;
 };

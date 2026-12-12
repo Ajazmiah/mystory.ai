@@ -31,3 +31,10 @@ export const quizOutputSchema = z.object({
   ),
 });
 export type QuizOutput = z.infer<typeof quizOutputSchema>;
+
+// What the model must return when checking a story idea.
+export const safetyCheckSchema = z.object({
+  isAppropriate: z.boolean(),
+  reason: z.string(), // for server logs only, never shown to kids
+});
+export type SafetyCheck = z.infer<typeof safetyCheckSchema>;

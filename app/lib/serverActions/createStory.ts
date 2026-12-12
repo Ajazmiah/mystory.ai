@@ -1,5 +1,6 @@
 "use server";
-import { generateStory } from "./generateStory";
+import { checkStoryIdea, generateStory } from "./generateStory";
+import type { SafetyCheck } from "@/app/utils/schema";
 import { supabase } from "@/app/lib/supabase";
 import { redirect } from "next/navigation";
 import { isFlagged } from "@/app/lib/moderation";
@@ -53,6 +54,20 @@ export async function createStory(
     return { message: "We couldn't check your story idea. Please try again." };
   }
   if (flagged) {
+    return { message: "That story idea isn't right for MyStory. Try a different one!" };
+  }
+
+  // Moderation catches harmful content; this catches "fine for adults, not for kids".
+  let check: SafetyCheck;
+  try {
+    check = await checkStoryIdea(description);
+  } catch (err) {
+    // Fail closed, same as moderation: no check, no story.
+    console.error("Kid-safety check failed:", err);
+    return { message: "We couldn't check your story idea. Please try again." };
+  }
+  if (!check.isAppropriate) {
+    console.info("Story idea blocked:", check.reason);
     return { message: "That story idea isn't right for MyStory. Try a different one!" };
   }
 
