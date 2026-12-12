@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { isFlagged } from "@/app/lib/moderation";
 import {
   MAX_DESCRIPTION_LENGTH,
+  MIN_DESCRIPTION_LENGTH,
   MAX_PAGES,
   maxCharactersForPages,
 } from "@/app/utils/storyLimits";
@@ -19,13 +20,17 @@ export async function createStory(
   _prevState: CreateStoryState,
   formData: FormData
 ): Promise<CreateStoryState> {
-  const genre = String(formData.get("genre"));
   const age = Number(formData.get("age"));
   const mainCharacterName = String(formData.get("mainCharacterName") || "");
-  const description =
-    String(formData.get("description") || "")
-      .trim()
-      .slice(0, MAX_DESCRIPTION_LENGTH) || null;
+  const description = String(formData.get("description") || "")
+    .trim()
+    .slice(0, MAX_DESCRIPTION_LENGTH);
+
+  // The story idea is required. The browser checks this too, but anyone can skip that.
+  if (description.length < MIN_DESCRIPTION_LENGTH) {
+    return { message: "Tell us your story idea first. A sentence or two is plenty!" };
+  }
+
   const numPages = clamp(Number(formData.get("numPages")), 1, MAX_PAGES);
   // Max characters depends on page count: 1 page → 2, 2 pages → 3, …
   const numCharacters = clamp(
@@ -41,7 +46,7 @@ export async function createStory(
   // Check everything the reader typed before spending a story-writing call.
   let flagged: boolean;
   try {
-    flagged = await isFlagged([mainCharacterName, ...characterNames, description ?? ""]);
+    flagged = await isFlagged([mainCharacterName, ...characterNames, description]);
   } catch (err) {
     // Fail closed: if we can't check the text, don't write the story.
     console.error("Moderation check failed:", err);
@@ -53,11 +58,10 @@ export async function createStory(
 
   const story = await generateStory({
     age,
-    genre,
     numCharacters,
     mainCharacterName,
     characterNames,
-    description: description ?? undefined,
+    description,
     numPages,
   });
 

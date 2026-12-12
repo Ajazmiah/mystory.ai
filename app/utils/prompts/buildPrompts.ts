@@ -1,5 +1,4 @@
 import { QuestionPromptProps, StoryPromptProps } from "../../types/types";
-import { AUTO_GENRE } from "../storyLimits";
 
 /** What every prompt builder returns: the system message and the user message. */
 export type Prompt = { instructions: string; input: string };
@@ -29,7 +28,6 @@ function buildReaderInput(names: string[], description: string): string {
 
 export function buildStoryPrompt({
   age,
-  genre,
   numCharacters,
   mainCharacterName,
   characterNames = [],
@@ -43,13 +41,8 @@ export function buildStoryPrompt({
   const idea = cleanReaderText(description);
   const readerInput = buildReaderInput(names, idea);
 
-  // "Auto" isn't a real theme: tell the AI to work it out from the idea instead.
-  const themeLine =
-    genre !== AUTO_GENRE
-      ? `- What it's about: ${genre}`
-      : idea
-        ? "- What it's about: decide this yourself from the story idea in <reader_input>"
-        : "- What it's about: your choice, surprise the reader";
+  // The story idea is required, so it always decides what the story is about.
+  const themeLine = "- What it's about: follow the story idea in <reader_input>";
 
   return {
     instructions: `
