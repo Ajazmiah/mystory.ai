@@ -13,6 +13,7 @@ const navItems: NavItem[] = [
   { label: "Ask", href: "/" },
   { label: "Make a story", href: "/generate" },
   { label: "My stories", href: "/stories" },
+  { label: "About", href: "/about" },
 ];
 
 export default function Header() {
