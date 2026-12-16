@@ -28,7 +28,7 @@ export default function Header() {
         <Link href="/" className="group flex items-center gap-2.5">
           <Logo />
           <span className="font-display text-xl font-extrabold tracking-tight">
-            MyStory<span className="text-ink-soft">.ai</span>
+            Hoot<span className="text-ink-soft">Nook</span>
           </span>
         </Link>
 

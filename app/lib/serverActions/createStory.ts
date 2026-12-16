@@ -54,7 +54,7 @@ export async function createStory(
     return { message: "We couldn't check your story idea. Please try again." };
   }
   if (flagged) {
-    return { message: "That story idea isn't right for MyStory. Try a different one!" };
+    return { message: "That story idea isn't right for HootNook. Try a different one!" };
   }
 
   // Moderation catches harmful content; this catches "fine for adults, not for kids".
@@ -68,7 +68,7 @@ export async function createStory(
   }
   if (!check.isAppropriate) {
     console.info("Story idea blocked:", check.reason);
-    return { message: "That story idea isn't right for MyStory. Try a different one!" };
+    return { message: "That story idea isn't right for HootNook. Try a different one!" };
   }
 
   const story = await generateStory({

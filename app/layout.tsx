@@ -15,7 +15,7 @@ const atkinson = Atkinson_Hyperlegible({
 });
 
 export const metadata: Metadata = {
-  title: "MyStory.ai: ask anything, make stories",
+  title: "HootNook: ask anything, make stories",
   description:
     "A learning buddy for kids. Ask a question and get a short, clear answer with a quiz, or make your own story.",
 };
