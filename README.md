@@ -1,6 +1,6 @@
-# MyStory.ai
+# HootNook
 
-MyStory.ai is a kid-friendly AI storytelling app. Kids (or their parents) pick
+HootNook is a kid-friendly AI storytelling app. Kids (or their parents) pick
 a few options — reading age, story length, genre, number of characters, and
 an optional main character name — and the app generates a short, original
 bedtime story tailored to those choices. Every story is then paired with an
